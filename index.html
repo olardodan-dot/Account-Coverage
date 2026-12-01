@@ -58,6 +58,32 @@ tbody th { font-weight:650 }
 .cutoff-region { background:#e8f1fa; border-right:1px solid #d2e2ef }
 .concentration tbody tr:last-child > * { background:#deedf9; font-weight:750 }
 @media print { section { padding:8px; box-shadow:none } h2 { font-size:14px } table { min-width:0 !important; font-size:9px } th,td { padding:3px 5px } }
+
+/* Match the QFT calculator's presentation tables. */
+body { background:#eef1f5; color:#142c59 }
+header { background:#fff; color:#064b91; border-bottom:1px solid #ccddef }
+.hero { padding-top:20px; padding-bottom:18px }
+.hero p { color:#395984 }
+section { border:1px solid #c8daef; border-top:3px solid #08529a; border-radius:14px; padding:17px 18px 18px; box-shadow:0 4px 16px #18375f0e }
+section:has(#concentration) { border-top:3px solid #08529a }
+h2 { color:#064b91; font-size:19px; margin-bottom:12px }
+h2::before { content:none }
+.scroll { border-color:#c9dbef; border-radius:8px }
+table { color:#142c59 }
+th,td { padding:8px 11px; border-bottom-color:#ccddef }
+thead,thead th { background:#cbdcee; color:#142c59 }
+thead tr:first-child th { border-bottom-color:#c2d6ec }
+thead th[colspan] { text-align:center; color:white; background:#084f96; border-left:1px solid #85a9d6 }
+thead th[colspan]:nth-of-type(4) { background:#192e60 }
+thead th[colspan].total { background:#0f4077 }
+tbody tr:nth-child(even) { background:#ecf0f5 }
+tbody th { font-weight:600 }
+.overview thead th:last-child,.overview tbody td:last-child,.cutoffs .total { background:#dce9f7; border-left-color:#bfd3ed; color:#142c59 }
+.cutoffs thead th[colspan].total { color:white; background:#0f4077 }
+.cutoff-region { background:#e4edf7; border-right-color:#bfd3ed }
+.region-end > *,.cutoff-region { border-bottom-color:#afc7e4 }
+#concentration tr:first-child { background:#f2f7fc }
+#concentration tr:last-child > * { background:#dce9f7 }
 </style>
 </head>
 <body>
