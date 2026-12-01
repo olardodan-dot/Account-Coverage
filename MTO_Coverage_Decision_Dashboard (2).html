@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTO Account Coverage</title>
+<style>
+:root { color-scheme: light; --ink:#112e49; --navy:#092b49; --teal:#005ca9; --line:#dce7ef; --muted:#476278 }
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:#eef4f8; font:15px/1.4 "Segoe UI",Arial,sans-serif }
+header { background:linear-gradient(104deg,#092b49 18%,#12446a 70%,#005ca9); color:white; border-bottom:5px solid #d6002a }
+.hero { max-width:1320px; margin:auto; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; gap:24px }
+h1,h2,p { margin:0 }
+h1 { font-size:clamp(30px,3.3vw,50px); letter-spacing:-.035em; line-height:1.08 }
+.hero p { margin-top:7px; color:#d4e7f1 }
+.takeaway { border-left:2px solid #79b9e6; padding-left:18px; max-width:470px; font-size:16px }
+.takeaway strong { color:#cce7fb }
+main { max-width:1320px; margin:auto; padding:18px 24px 22px; display:grid; grid-template-columns:minmax(0,1fr); gap:15px }
+section { background:white; border:1px solid var(--line); border-radius:12px; padding:15px 16px 12px; box-shadow:0 3px 10px #1236530b; align-self:stretch }
+h2 { font-size:20px; letter-spacing:-.025em; line-height:1.2; margin-bottom:10px }
+.scroll { overflow-x:auto }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:15px }
+th,td { padding:7px 8px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap }
+thead { background:#e9f2f8 }
+thead th { color:#163b57; font-weight:700 }
+th:first-child,tbody th,.cutoff { text-align:left }
+thead th[colspan] { text-align:center }
+tbody tr:nth-child(even) { background:#fbfdff }
+.total { background:#e5f1fa; font-weight:700 }
+.region-end > * { border-bottom:2px solid #c9dce8 }
+.note { margin-top:9px; color:var(--muted); font-size:12px; line-height:1.35 }
+section:has(#concentration) { border-top:4px solid #005ca9 }
+#concentration tr:first-child { background:#eaf4fc }
+#concentration tr:last-child { background:#e5f1fa }
+@media(max-width:1180px) { main { grid-template-columns:minmax(0,1fr) } .hero { flex-wrap:wrap } }
+@media(max-width:600px) { main,.hero { padding:14px } section { padding:12px } }
+@media print { @page { size:landscape; margin:8mm } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact } main { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 0 } section { break-inside:avoid; padding:8px; box-shadow:none } .hero { padding:10px 14px; flex-wrap:nowrap } h1 { font-size:26px } h2 { font-size:14px } .takeaway,.hero p { font-size:11px } table,.note { font-size:9px } th,td { padding:3px 4px } }
+.cutoff-region { background:#f0f6fa; vertical-align:middle; border-bottom:2px solid #c9dce8 }
+</style>
+</head>
+<body>
+<header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div><p class="takeaway">Accounts under $50K represent <strong>92.5% of Shared accounts</strong> and <strong>48.7% of Shared revenue</strong>.</p></div></header>
+<main>
+<section>
+<h2 id="countsHeading"># of Accounts with Revenue</h2>
+<div class="scroll"><table aria-labelledby="countsHeading">
+<thead><tr><th scope="col">Reporting region</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Inside Only</th><th scope="col">Total</th></tr></thead>
+<tbody id="counts"></tbody>
+</table></div>
+<p class="note">Dan Comment: Counts include accounts with positive net revenue. Shared accounts roll up to their reporting regions.</p>
+</section>
+<section>
+<h2 id="revenueHeading">Revenue by Region and Coverage</h2>
+<div class="scroll"><table aria-labelledby="revenueHeading">
+<thead><tr><th scope="col">Reporting region</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Inside Only</th><th scope="col">Total</th></tr></thead>
+<tbody id="revenue"></tbody>
+</table></div>
+<p class="note">Dan Comment: Revenue is net of credits. Mixed and unclassified coverage are excluded.</p>
+</section>
+<section>
+<h2 id="cutoffHeading">Coverage by Revenue Cutoff</h2>
+<div class="scroll"><table aria-labelledby="cutoffHeading">
+<thead>
+<tr><th scope="col" rowspan="2">Reporting region</th><th class="cutoff" scope="col" rowspan="2">Annual revenue cutoff</th><th scope="colgroup" colspan="2">Field Only</th><th scope="colgroup" colspan="2">Shared (Transitional)</th><th class="total" scope="colgroup" colspan="2">Total</th></tr>
+<tr><th scope="col"># of Accounts</th><th scope="col">Revenue</th><th scope="col"># of Accounts</th><th scope="col">Revenue</th><th scope="col"># of Accounts</th><th scope="col">Revenue</th></tr>
+</thead>
+<tbody id="cutoffs"></tbody>
+</table></div>
+<p class="note">Dan Comment: Cutoffs are cumulative. Cutoff counts include accounts with zero or negative net revenue.</p>
+</section>
+<section>
+<h2 id="concentrationHeading">Where is Shared (Transitional) revenue concentrated?</h2>
+<div class="scroll"><table aria-labelledby="concentrationHeading">
+<thead><tr><th scope="col">Annual revenue band</th><th scope="col"># of Accounts</th><th scope="col">Share of Accounts</th><th scope="col">Revenue</th><th scope="col">Share of Revenue</th></tr></thead>
+<tbody id="concentration"></tbody>
+</table></div>
+<p class="note">Dan Comment: Each account falls into one revenue band within its reporting region. This table uses the same account population as the cutoff table, including accounts with zero or negative net revenue.</p>
+</section>
+</main>
+<script>
+const data = {
+  Atlantic: {
+    counts: [333, 990], revenue: [81976.35, 10922.22],
+    cutoffs: [[151, 1107.39, 939, 5733.26], [165, 1990.43, 971, 7653.56], [185, 3735.44, 986, 8847.51]]
+  },
+  Pacific: {
+    counts: [334, 838], revenue: [65785.01, 9344.82],
+    cutoffs: [[168, 1616.38, 803, 5776.61], [188, 2766.20, 827, 7176.98], [209, 4586.62, 844, 8606.72]]
+  },
+  Biopharma: {
+    counts: [82, 370], revenue: [41906.08, 10618.78],
+    cutoffs: [[11, 94.01, 314, 3543.23], [17, 460.78, 334, 4731.32], [24, 1052.60, 351, 6069.69]]
+  }
+};
+const get = id => document.getElementById(id);
+const count = value => value.toLocaleString("en-US");
+const money = value => "$" + (value / 1000).toFixed(2) + "M";
+
+function row(label, values, totalColumns = 1) {
+  const tr = document.createElement("tr");
+  const heading = document.createElement("th");
+  heading.scope = "row";
+  heading.textContent = label;
+  tr.append(heading);
+  values.forEach((value, index) => {
+    const cell = tr.insertCell();
+    cell.textContent = value;
+    if (index >= values.length - totalColumns) cell.classList.add("total");
+  });
+  return tr;
+}
+
+function render() {
+  const regions = Object.keys(data);
+  for (const [id, format, inside] of [["counts", count, 2172], ["revenue", money, 14075.72]]) {
+    const rows = regions.map(region => {
+      const [field, shared] = data[region][id];
+      return row(region, [format(field), format(shared), "—", format(field + shared)]);
+    });
+    rows.push(row("Inside Sales", ["—", "—", format(inside), format(inside)]));
+    get(id).replaceChildren(...rows);
+  }
+
+  const rows = regions.flatMap(region => {
+    return data[region].cutoffs.map(([fieldCount, fieldRevenue, sharedCount, sharedRevenue], index) => {
+      const tr = row(region, [
+        ["Under $50K", "Under $70K", "Under $100K"][index],
+        count(fieldCount), money(fieldRevenue), count(sharedCount), money(sharedRevenue),
+        count(fieldCount + sharedCount), money(fieldRevenue + sharedRevenue)
+      ], 2);
+      tr.cells[1].classList.add("cutoff");
+      if (index === 0) {
+        const regionCell = tr.cells[0];
+        regionCell.rowSpan = data[region].cutoffs.length;
+        regionCell.scope = "rowgroup";
+        regionCell.classList.add("cutoff-region");
+      } else {
+        tr.cells[0].remove();
+      }
+      if (index === 2) tr.classList.add("region-end");
+      return tr;
+    });
+  });
+  get("cutoffs").replaceChildren(...rows);
+
+  const sharedAccountCounts = { Atlantic: 999, Pacific: 849, Biopharma: 374 };
+  const sharedTotals = [0, 1, 2, 3].map(index => regions.reduce((total, region) => {
+    const pair = index === 3 ? [sharedAccountCounts[region], data[region].revenue[1]] :
+      data[region].cutoffs[index].slice(2);
+    return [total[0] + pair[0], total[1] + pair[1]];
+  }, [0, 0]));
+  const [allAccounts, allRevenue] = sharedTotals[3];
+  const labels = ["Under $50K", "$50K to under $70K", "$70K to under $100K", "$100K and above"];
+  const share = (value, total) => (100 * value / total).toFixed(1) + "%";
+  const formatBand = (label, accounts, revenue) =>
+    row(label, [count(accounts), share(accounts, allAccounts), money(revenue), share(revenue, allRevenue)], 0);
+  const bands = sharedTotals.map(([accounts, revenue], index) => {
+    const [previousAccounts, previousRevenue] = sharedTotals[index - 1] || [0, 0];
+    return formatBand(labels[index], accounts - previousAccounts, revenue - previousRevenue);
+  });
+  const totalRow = formatBand("All Shared (Transitional)", allAccounts, allRevenue);
+  totalRow.classList.add("total");
+  get("concentration").replaceChildren(...bands, totalRow);
+}
+
+render();
+</script>
+</body>
+</html>
