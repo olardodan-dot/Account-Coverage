@@ -13,8 +13,6 @@ header { background:linear-gradient(104deg,#092b49 18%,#12446a 70%,#005ca9); col
 h1,h2,p { margin:0 }
 h1 { font-size:clamp(30px,3.3vw,50px); letter-spacing:-.035em; line-height:1.08 }
 .hero p { margin-top:7px; color:#d4e7f1 }
-.takeaway { border-left:2px solid #79b9e6; padding-left:18px; max-width:470px; font-size:16px }
-.takeaway strong { color:#cce7fb }
 main { max-width:1320px; margin:auto; padding:18px 24px 22px; display:grid; grid-template-columns:minmax(0,1fr); gap:15px }
 section { background:white; border:1px solid var(--line); border-radius:12px; padding:15px 16px 12px; box-shadow:0 3px 10px #1236530b; align-self:stretch }
 h2 { font-size:20px; letter-spacing:-.025em; line-height:1.2; margin-bottom:10px }
@@ -33,12 +31,12 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 #concentration tr:last-child { background:#e5f1fa }
 @media(max-width:1180px) { main { grid-template-columns:minmax(0,1fr) } .hero { flex-wrap:wrap } }
 @media(max-width:600px) { main,.hero { padding:14px } section { padding:12px } }
-@media print { @page { size:landscape; margin:8mm } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact } main { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 0 } section { break-inside:avoid; padding:8px; box-shadow:none } .hero { padding:10px 14px; flex-wrap:nowrap } h1 { font-size:26px } h2 { font-size:14px } .takeaway,.hero p { font-size:11px } table { font-size:9px } th,td { padding:3px 4px } }
+@media print { @page { size:landscape; margin:8mm } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact } main { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 0 } section { break-inside:avoid; padding:8px; box-shadow:none } .hero { padding:10px 14px; flex-wrap:nowrap } h1 { font-size:26px } h2 { font-size:14px } .hero p { font-size:11px } table { font-size:9px } th,td { padding:3px 4px } }
 .cutoff-region { background:#f0f6fa; vertical-align:middle; border-bottom:2px solid #c9dce8 }
 </style>
 </head>
 <body>
-<header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div><p class="takeaway">Accounts under $50K represent <strong>92.5% of Shared accounts</strong> and <strong>48.7% of Shared revenue</strong>.</p></div></header>
+<header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
 <main>
 <section>
 <h2 id="countsHeading"># of Accounts with Revenue</h2>
