@@ -28,13 +28,12 @@ thead th[colspan] { text-align:center }
 tbody tr:nth-child(even) { background:#fbfdff }
 .total { background:#e5f1fa; font-weight:700 }
 .region-end > * { border-bottom:2px solid #c9dce8 }
-.note { margin-top:9px; color:var(--muted); font-size:12px; line-height:1.35 }
 section:has(#concentration) { border-top:4px solid #005ca9 }
 #concentration tr:first-child { background:#eaf4fc }
 #concentration tr:last-child { background:#e5f1fa }
 @media(max-width:1180px) { main { grid-template-columns:minmax(0,1fr) } .hero { flex-wrap:wrap } }
 @media(max-width:600px) { main,.hero { padding:14px } section { padding:12px } }
-@media print { @page { size:landscape; margin:8mm } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact } main { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 0 } section { break-inside:avoid; padding:8px; box-shadow:none } .hero { padding:10px 14px; flex-wrap:nowrap } h1 { font-size:26px } h2 { font-size:14px } .takeaway,.hero p { font-size:11px } table,.note { font-size:9px } th,td { padding:3px 4px } }
+@media print { @page { size:landscape; margin:8mm } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact } main { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 0 } section { break-inside:avoid; padding:8px; box-shadow:none } .hero { padding:10px 14px; flex-wrap:nowrap } h1 { font-size:26px } h2 { font-size:14px } .takeaway,.hero p { font-size:11px } table { font-size:9px } th,td { padding:3px 4px } }
 .cutoff-region { background:#f0f6fa; vertical-align:middle; border-bottom:2px solid #c9dce8 }
 </style>
 </head>
@@ -47,7 +46,6 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 <thead><tr><th scope="col">Reporting region</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Inside Only</th><th scope="col">Total</th></tr></thead>
 <tbody id="counts"></tbody>
 </table></div>
-<p class="note">Dan Comment: Counts include accounts with positive net revenue. Shared accounts roll up to their reporting regions.</p>
 </section>
 <section>
 <h2 id="revenueHeading">Revenue by Region and Coverage</h2>
@@ -55,7 +53,6 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 <thead><tr><th scope="col">Reporting region</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Inside Only</th><th scope="col">Total</th></tr></thead>
 <tbody id="revenue"></tbody>
 </table></div>
-<p class="note">Dan Comment: Revenue is net of credits. Mixed and unclassified coverage are excluded.</p>
 </section>
 <section>
 <h2 id="cutoffHeading">Coverage by Revenue Cutoff</h2>
@@ -66,7 +63,6 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 </thead>
 <tbody id="cutoffs"></tbody>
 </table></div>
-<p class="note">Dan Comment: Cutoffs are cumulative. Cutoff counts include accounts with zero or negative net revenue.</p>
 </section>
 <section>
 <h2 id="concentrationHeading">Where is Shared (Transitional) revenue concentrated?</h2>
@@ -74,7 +70,6 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 <thead><tr><th scope="col">Annual revenue band</th><th scope="col"># of Accounts</th><th scope="col">Share of Accounts</th><th scope="col">Revenue</th><th scope="col">Share of Revenue</th></tr></thead>
 <tbody id="concentration"></tbody>
 </table></div>
-<p class="note">Dan Comment: Each account falls into one revenue band within its reporting region. This table uses the same account population as the cutoff table, including accounts with zero or negative net revenue.</p>
 </section>
 </main>
 <script>
