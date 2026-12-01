@@ -33,6 +33,31 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 @media(max-width:600px) { main,.hero { padding:14px } section { padding:12px } }
 @media print { @page { size:landscape; margin:8mm } body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact } main { grid-template-columns:minmax(0,1fr); gap:8px; padding:8px 0 } section { break-inside:avoid; padding:8px; box-shadow:none } .hero { padding:10px 14px; flex-wrap:nowrap } h1 { font-size:26px } h2 { font-size:14px } .hero p { font-size:11px } table { font-size:9px } th,td { padding:3px 4px } }
 .cutoff-region { background:#f0f6fa; vertical-align:middle; border-bottom:2px solid #c9dce8 }
+
+/* Use the same column boundaries for both coverage overview tables. */
+body { background:#f1f6fa }
+section { padding:18px 20px 20px; border-radius:14px; box-shadow:0 5px 20px #092b4910 }
+section:has(#concentration) { border-top:1px solid var(--line) }
+h2 { display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:21px }
+h2::before { content:""; width:4px; height:19px; border-radius:2px; background:#d6002a; flex:none }
+.scroll { border:1px solid #d6e4ef; border-radius:9px }
+table { table-layout:fixed; font-size:15px }
+.overview,.concentration { min-width:600px }
+.cutoffs { min-width:840px }
+th,td { padding:10px 13px }
+thead { background:#e8f1fa }
+thead th { color:#103653; white-space:normal; line-height:1.25 }
+thead tr:first-child th { border-bottom:1px solid #c8dcec }
+thead th[colspan] { background:#d9e9f7 }
+thead th[colspan].total { background:#cce2f5 }
+tbody tr:nth-child(even) { background:#f6faff }
+tbody tr:last-child > * { border-bottom:0 }
+tbody th { font-weight:650 }
+.overview thead th:last-child,.overview tbody td:last-child { background:#deedf9; border-left:1px solid #c8dcec; font-weight:750 }
+.cutoffs .total { background:#deedf9 }
+.cutoff-region { background:#e8f1fa; border-right:1px solid #d2e2ef }
+.concentration tbody tr:last-child > * { background:#deedf9; font-weight:750 }
+@media print { section { padding:8px; box-shadow:none } h2 { font-size:14px } table { min-width:0 !important; font-size:9px } th,td { padding:3px 5px } }
 </style>
 </head>
 <body>
@@ -40,21 +65,24 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 <main>
 <section>
 <h2 id="countsHeading"># of Accounts with Revenue</h2>
-<div class="scroll"><table aria-labelledby="countsHeading">
+<div class="scroll"><table class="overview" aria-labelledby="countsHeading">
+<colgroup><col style="width:24%"><col style="width:17%"><col style="width:25%"><col style="width:17%"><col style="width:17%"></colgroup>
 <thead><tr><th scope="col">Reporting region</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Inside Only</th><th scope="col">Total</th></tr></thead>
 <tbody id="counts"></tbody>
 </table></div>
 </section>
 <section>
 <h2 id="revenueHeading">Revenue by Region and Coverage</h2>
-<div class="scroll"><table aria-labelledby="revenueHeading">
+<div class="scroll"><table class="overview" aria-labelledby="revenueHeading">
+<colgroup><col style="width:24%"><col style="width:17%"><col style="width:25%"><col style="width:17%"><col style="width:17%"></colgroup>
 <thead><tr><th scope="col">Reporting region</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Inside Only</th><th scope="col">Total</th></tr></thead>
 <tbody id="revenue"></tbody>
 </table></div>
 </section>
 <section>
 <h2 id="cutoffHeading">Coverage by Revenue Cutoff</h2>
-<div class="scroll"><table aria-labelledby="cutoffHeading">
+<div class="scroll"><table class="cutoffs" aria-labelledby="cutoffHeading">
+<colgroup><col style="width:15%"><col style="width:18%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:12%"></colgroup>
 <thead>
 <tr><th scope="col" rowspan="2">Reporting region</th><th class="cutoff" scope="col" rowspan="2">Annual revenue cutoff</th><th scope="colgroup" colspan="2">Field Only</th><th scope="colgroup" colspan="2">Shared (Transitional)</th><th class="total" scope="colgroup" colspan="2">Total</th></tr>
 <tr><th scope="col"># of Accounts</th><th scope="col">Revenue</th><th scope="col"># of Accounts</th><th scope="col">Revenue</th><th scope="col"># of Accounts</th><th scope="col">Revenue</th></tr>
@@ -64,7 +92,8 @@ section:has(#concentration) { border-top:4px solid #005ca9 }
 </section>
 <section>
 <h2 id="concentrationHeading">Where is Shared (Transitional) revenue concentrated?</h2>
-<div class="scroll"><table aria-labelledby="concentrationHeading">
+<div class="scroll"><table class="concentration" aria-labelledby="concentrationHeading">
+<colgroup><col style="width:32%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup>
 <thead><tr><th scope="col">Annual revenue band</th><th scope="col"># of Accounts</th><th scope="col">Share of Accounts</th><th scope="col">Revenue</th><th scope="col">Share of Revenue</th></tr></thead>
 <tbody id="concentration"></tbody>
 </table></div>
