@@ -84,11 +84,22 @@ tbody th { font-weight:600 }
 .region-end > *,.cutoff-region { border-bottom-color:#afc7e4 }
 #concentration tr:first-child { background:#f2f7fc }
 #concentration tr:last-child > * { background:#dce9f7 }
+
+main[hidden] { display:none }
+.views { max-width:1320px; margin:0 auto; padding:14px 24px 0; display:flex; flex-wrap:wrap; gap:8px }
+.views button,#cpcCutoff { font:inherit; font-weight:650; color:#064b91; background:#fff; border:1px solid #b8cfe6; border-radius:7px; padding:7px 12px; cursor:pointer }
+.views button[aria-pressed="true"] { background:#084f96; color:white; border-color:#084f96 }
+.cpc-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:0 0 12px }
+.cpc-note { color:#395984; font-size:13px; margin-top:8px }
 </style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
-<main>
+<nav class="views" aria-label="Dashboard views">
+<button type="button" aria-pressed="true" aria-controls="coverageView">Coverage overview</button>
+<button type="button" aria-pressed="false" aria-controls="cpcView">CPC accounts by revenue</button>
+</nav>
+<main id="coverageView">
 <section>
 <h2 id="countsHeading"># of Accounts with Revenue</h2>
 <div class="scroll"><table class="overview" aria-labelledby="countsHeading">
@@ -123,6 +134,22 @@ tbody th { font-weight:600 }
 <thead><tr><th scope="col">Annual revenue band</th><th scope="col"># of Accounts</th><th scope="col">Share of Accounts</th><th scope="col">Revenue</th><th scope="col">Share of Revenue</th></tr></thead>
 <tbody id="concentration"></tbody>
 </table></div>
+</section>
+</main>
+<main id="cpcView" hidden>
+<section>
+<h2 id="cpcHeading">CPC accounts by average annual revenue</h2>
+<div class="cpc-controls">
+<label for="cpcCutoff">Minimum average annual revenue</label>
+<select id="cpcCutoff"><option value="40">$40K+</option><option value="50">$50K+</option><option value="60">$60K+</option><option value="70">$70K+</option><option value="80">$80K+</option><option value="90">$90K+</option><option value="100">$100K+</option></select>
+</div>
+<div class="scroll"><table class="overview" aria-labelledby="cpcHeading">
+<colgroup><col style="width:30%"><col style="width:15%"><col style="width:15%"><col style="width:25%"><col style="width:15%"></colgroup>
+<thead><tr><th scope="col">Reporting group</th><th scope="col">Inside Only</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Total</th></tr></thead>
+<tbody id="cpcCounts"></tbody>
+</table></div>
+<p id="cpcNote" class="cpc-note" aria-live="polite"></p>
+<p class="cpc-note">December 2024–November 2026 net revenue divided by two. CPCs are counted within each reporting group.</p>
 </section>
 </main>
 <script>
@@ -212,6 +239,31 @@ function render() {
 }
 
 render();
+
+const cpcCounts = {"40":[[0,186,60,246,6],[0,202,70,272,10],[0,78,83,161,5],[70,0,0,70,0]],"50":[[0,175,36,211,6],[0,197,48,245,10],[0,78,59,137,5],[49,0,0,49,0]],"60":[[0,165,20,185,6],[0,187,38,225,10],[0,77,44,121,5],[38,0,0,38,0]],"70":[[0,158,11,169,5],[0,185,31,216,10],[0,76,33,109,5],[28,0,0,28,0]],"80":[[0,150,6,156,5],[0,181,27,208,10],[0,76,26,102,5],[23,0,0,23,0]],"90":[[0,139,6,145,5],[0,172,20,192,8],[0,73,22,95,5],[22,0,0,22,0]],"100":[[0,136,2,138,5],[0,165,11,176,8],[0,66,14,80,4],[17,0,0,17,0]]};
+const groupLabels = ["Pacific (Chris)", "Atlantic (Bi)", "Biopharma (Jeff)", "Inside Sales (Lisa)"];
+const cutoffSelect = get("cpcCutoff");
+
+function renderCpcs() {
+  const groups = cpcCounts[cutoffSelect.value];
+  get("cpcCounts").replaceChildren(...groups.map(([inside, field, shared, total], index) =>
+    row(groupLabels[index], [inside, field, shared, total].map(count))));
+  const exceptions = groups.reduce((total, group) => total + group[4], 0);
+  get("cpcNote").textContent = count(exceptions) + " qualifying CPCs with mixed or unclassified coverage are excluded from the table totals.";
+}
+
+const viewButtons = [...document.querySelectorAll(".views button")];
+for (const button of viewButtons) {
+  button.addEventListener("click", () => {
+    for (const view of viewButtons) {
+      const active = view === button;
+      view.setAttribute("aria-pressed", String(active));
+      get(view.getAttribute("aria-controls")).hidden = !active;
+    }
+  });
+}
+cutoffSelect.addEventListener("change", renderCpcs);
+renderCpcs();
 </script>
 </body>
 </html>
