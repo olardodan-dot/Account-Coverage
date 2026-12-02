@@ -90,7 +90,6 @@ main[hidden] { display:none }
 .views button,#cpcCutoff { font:inherit; font-weight:650; color:#064b91; background:#fff; border:1px solid #b8cfe6; border-radius:7px; padding:7px 12px; cursor:pointer }
 .views button[aria-pressed="true"] { background:#084f96; color:white; border-color:#084f96 }
 .cpc-controls { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:0 0 12px }
-.cpc-note { color:#395984; font-size:13px; margin-top:8px }
 </style>
 </head>
 <body>
@@ -148,8 +147,6 @@ main[hidden] { display:none }
 <thead><tr><th scope="col">Reporting group</th><th scope="col">Inside Only</th><th scope="col">Field Only</th><th scope="col">Shared (Transitional)</th><th scope="col">Total</th></tr></thead>
 <tbody id="cpcCounts"></tbody>
 </table></div>
-<p id="cpcNote" class="cpc-note" aria-live="polite"></p>
-<p class="cpc-note">December 2024–November 2026 net revenue divided by two. CPCs are counted within each reporting group.</p>
 </section>
 </main>
 <script>
@@ -248,8 +245,6 @@ function renderCpcs() {
   const groups = cpcCounts[cutoffSelect.value];
   get("cpcCounts").replaceChildren(...groups.map(([inside, field, shared, total], index) =>
     row(groupLabels[index], [inside, field, shared, total].map(count))));
-  const exceptions = groups.reduce((total, group) => total + group[4], 0);
-  get("cpcNote").textContent = count(exceptions) + " qualifying CPCs with mixed or unclassified coverage are excluded from the table totals.";
 }
 
 const viewButtons = [...document.querySelectorAll(".views button")];
