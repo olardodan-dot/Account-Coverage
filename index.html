@@ -137,7 +137,14 @@ main[hidden] { display:none }
 #cpcView #cpcTerritoryCounts .cpc-region-subtotal th { padding-left:9px }
 #cpcView table:has(#cpcCounts) > thead th,
 #cpcView table:has(#cpcTerritoryCounts) > thead th { padding:7px 9px; font-size:12px }
-#cpcView .account-drill > td { padding:5px; background:#f4f8fc }
+#cpcView #cpcTerritoryCounts .account-drill > td {
+  padding:8px 9px 10px clamp(24px, 3vw, 40px);
+  background:#f4f8fc;
+}
+#cpcView .account-drill .account-matrix {
+  border-left:2px solid #b8cfe6;
+  padding-left:9px;
+}
 .account-matrix { overflow-x:auto }
 #cpcView .account-matrix table { table-layout:fixed; width:max-content; min-width:0; font-size:12px }
 #cpcView .account-matrix :is(th,td) {
