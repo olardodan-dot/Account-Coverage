@@ -166,7 +166,6 @@ main[hidden] { display:none }
 }
 .coverage-legend { display:flex; flex-wrap:wrap; gap:15px; margin-bottom:12px; font-size:13px }
 .coverage-legend span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:5px; border-radius:2px; background:var(--swatch) }
-#cpcView .handoff-table { min-width:380px }
 #cpcView .ownership-table tbody th, #cpcView .ownership-table tbody td:nth-child(2) { white-space:normal; text-align:left }
 #cpcView details > summary { cursor:pointer; color:#064b91; font-weight:700 }
 #cpcView details[open] > summary { margin-bottom:14px }
@@ -239,14 +238,6 @@ main[hidden] { display:none }
 <colgroup><col style="width:25%"><col style="width:48%"><col style="width:10%"><col style="width:17%"></colgroup>
 <thead><tr><th scope="col">Tier · Proposed owner</th><th scope="col">Implication for current coverage</th><th scope="col">CPCs</th><th scope="col">Avg. annual revenue (kUSD)</th></tr></thead>
 <tbody id="ownershipSummary"></tbody>
-</table></div>
-</section>
-<section>
-<div class="cpc-panel-header"><h2 id="handoffHeading">Core Accounts to Review by Region</h2></div>
-<div class="scroll"><table class="handoff-table" aria-labelledby="handoffHeading">
-<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
-<thead><tr><th scope="col">Region</th><th scope="col">Field Only &rarr; potential handoff to Inside Sales</th><th scope="col">Transitional &rarr; clarify field support</th></tr></thead>
-<tbody id="handoffCounts"></tbody>
 </table></div>
 </section>
 <section>
@@ -597,7 +588,6 @@ function renderOwnershipDecision(active) {
   const core = active.filter(a => a[4] <= 200);
   const strategic = active.filter(a => a[4] > 200);
   const summary = get("ownershipSummary");
-  const handoffs = get("handoffCounts");
   const formatRevenue = new Intl.NumberFormat("en-US", {maximumFractionDigits: 1});
   summary.replaceChildren();
 
@@ -612,10 +602,6 @@ function renderOwnershipDecision(active) {
     summary.append(row(tier, [action, count(accounts.length),
       formatRevenue.format(accounts.reduce((sum, a) => sum + a[4], 0))]));
   }
-  handoffs.replaceChildren(...groupLabels.slice(0, 3).map((region, index) => {
-    const [, field, transitional] = accountCounts(core.filter(account => account[0] === index));
-    return row(region, [count(field), count(transitional)], 0);
-  }));
 }
 
 const comparisonSelect = get("coverageCompare");
