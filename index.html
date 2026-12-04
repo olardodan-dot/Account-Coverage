@@ -146,6 +146,9 @@ main[hidden] { display:none }
   padding-left:9px;
 }
 .account-matrix { overflow-x:auto }
+.account-scroll-control { display:flex; align-items:center; gap:10px; margin:0 0 6px 11px; color:#39546e; font-size:12px }
+.account-scroll-control[hidden] { display:none }
+.account-scroll-control input { flex:1; min-width:0; margin:0; accent-color:#005ca9; cursor:ew-resize }
 #cpcView .account-matrix table { table-layout:fixed; width:max-content; min-width:0; font-size:12px }
 #cpcView .account-matrix :is(th,td) {
   width:98px; padding:4px 6px; text-align:center; white-space:normal;
@@ -399,6 +402,9 @@ const details = [[1,"USMAB","Augusta University",1,286.00016,["Functional Genomi
 const coverageLabels = ["Inside Only", "Field Only", "Shared (Transitional)"];
 const coverageColors = ["#007f86", "#185792", "#8060a3"];
 const expanded = new Set();
+const accountScrollObserver = new ResizeObserver(entries => {
+  for (const {target} of entries) target.dispatchEvent(new Event("matrixresize"));
+});
 const budgetCountsSelected = new Set();
 function element(tag, content) {
   const node = document.createElement(tag);
@@ -460,7 +466,28 @@ function accountMatrix(accounts, id) {
   renderAccounts();
   table.append(head, body);
   wrapper.append(table);
-  return wrapper;
+  const panel = element("div");
+  const control = element("label");
+  control.className = "account-scroll-control";
+  control.hidden = true;
+  const slider = element("input");
+  slider.type = "range";
+  slider.min = "0";
+  slider.step = "1";
+  slider.value = "0";
+  control.append(element("span", "Scroll budget lines"), slider);
+  function syncScroll() {
+    const overflow = Math.max(0, wrapper.scrollWidth - wrapper.clientWidth);
+    control.hidden = !wrapper.clientWidth || !overflow;
+    slider.max = String(overflow);
+    slider.value = String(Math.round(wrapper.scrollLeft));
+  }
+  slider.addEventListener("input", () => { wrapper.scrollLeft = slider.valueAsNumber; });
+  wrapper.addEventListener("scroll", syncScroll, {passive:true});
+  wrapper.addEventListener("matrixresize", syncScroll);
+  accountScrollObserver.observe(wrapper);
+  panel.append(control, wrapper);
+  return panel;
 }
 const budgetCountMode = get("budgetCountMode");
 budgetCountMode.addEventListener("click", () => {
@@ -517,6 +544,7 @@ function renderCpcs() {
   const regional = get("cpcCounts");
   const territories = get("cpcTerritoryCounts");
   regional.replaceChildren();
+  accountScrollObserver.disconnect();
   territories.replaceChildren();
   groupLabels.forEach((label, index) => {
     const accounts = active.filter(a => a[0] === index);
