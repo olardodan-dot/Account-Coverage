@@ -166,13 +166,10 @@ main[hidden] { display:none }
 }
 .coverage-legend { display:flex; flex-wrap:wrap; gap:15px; margin-bottom:12px; font-size:13px }
 .coverage-legend span::before { content:""; display:inline-block; width:10px; height:10px; margin-right:5px; border-radius:2px; background:var(--swatch) }
-#handoffBars { display:grid; gap:6px }
+#cpcView .handoff-table { min-width:380px }
 #cpcView .ownership-table tbody th, #cpcView .ownership-table tbody td:nth-child(2) { white-space:normal; text-align:left }
 #cpcView details > summary { cursor:pointer; color:#064b91; font-weight:700 }
 #cpcView details[open] > summary { margin-bottom:14px }
-.coverage-bar { display:grid; grid-template-columns:minmax(120px, 190px) minmax(60px,1fr) 36px; gap:8px; align-items:center; padding:4px 0; font-size:12px }
-.coverage-track { display:flex; min-height:19px; border-radius:4px; overflow:hidden }
-.coverage-track span { text-align:center; color:white; font-weight:650; line-height:19px }
 #budgetCountStatus { margin-bottom:10px; font-size:13px; color:#39546e }
 .budget-filter { padding:4px 9px; border:1px solid #b8cfe6; background:#fff; color:#064b91; border-radius:5px; font:inherit; cursor:pointer }
 .budget-filter[aria-pressed="true"] { background:#084f96; color:#fff }
@@ -246,11 +243,11 @@ main[hidden] { display:none }
 </section>
 <section>
 <div class="cpc-panel-header"><h2 id="handoffHeading">Core Accounts to Review by Region</h2></div>
-<div class="coverage-legend">
-<span style="--swatch:#185792">Field Only · Handoff candidates</span>
-<span style="--swatch:#8060a3">Transitional · Clarify field support</span>
-</div>
-<div id="handoffBars" aria-labelledby="handoffHeading"></div>
+<div class="scroll"><table class="handoff-table" aria-labelledby="handoffHeading">
+<colgroup><col style="width:22%"><col style="width:39%"><col style="width:39%"></colgroup>
+<thead><tr><th scope="col">Region</th><th scope="col">Field Only &rarr; potential handoff to Inside Sales</th><th scope="col">Transitional &rarr; clarify field support</th></tr></thead>
+<tbody id="handoffCounts"></tbody>
+</table></div>
 </section>
 <section>
 <div class="cpc-panel-header">
@@ -600,10 +597,10 @@ function renderOwnershipDecision(active) {
   const core = active.filter(a => a[4] <= 200);
   const strategic = active.filter(a => a[4] > 200);
   const summary = get("ownershipSummary");
-  const bars = get("handoffBars");
+  const handoffs = get("handoffCounts");
   const formatRevenue = new Intl.NumberFormat("en-US", {maximumFractionDigits: 1});
   summary.replaceChildren();
-  bars.replaceChildren();
+
   const scenarios = [
     ["Core ($40K–$200K) · Inside Sales", "Field Only → handoff candidate", core.filter(a => a[3] === 1)],
     ["Core ($40K–$200K) · Inside Sales", "Transitional → clarify ongoing field support", core.filter(a => a[3] === 2)],
@@ -615,31 +612,10 @@ function renderOwnershipDecision(active) {
     summary.append(row(tier, [action, count(accounts.length),
       formatRevenue.format(accounts.reduce((sum, a) => sum + a[4], 0))]));
   }
-  const byRegion = groupLabels.map((region, index) => {
-    const [, field, shared] = accountCounts(core.filter(a => a[0] === index));
-    return {region, field, shared, total: field + shared};
-  }).filter(group => group.total).sort((a,b) => b.total - a.total);
-  if (!byRegion.length) {
-    bars.append(element("p", "No Core handoff or Transitional accounts in this selection."));
-    return;
-  }
-  for (const {region,field,shared,total} of byRegion) {
-    const bar = element("div");
-    bar.className = "coverage-bar";
-    const track = element("div");
-    track.className = "coverage-track";
-    track.setAttribute("role", "img");
-    track.setAttribute("aria-label", field + " Field Only, " + shared + " Transitional");
-    [field,shared].forEach((value,i) => {
-      if (!value) return;
-      const segment = element("span", count(value));
-      segment.style.width = (100 * value / byRegion[0].total) + "%";
-      segment.style.backgroundColor = coverageColors[i+1];
-      track.append(segment);
-    });
-    bar.append(element("strong", region), track, element("strong", count(total)));
-    bars.append(bar);
-  }
+  handoffs.replaceChildren(...groupLabels.slice(0, 3).map((region, index) => {
+    const [, field, transitional] = accountCounts(core.filter(account => account[0] === index));
+    return row(region, [count(field), count(transitional)], 0);
+  }));
 }
 
 const comparisonSelect = get("coverageCompare");
