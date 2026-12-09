@@ -213,7 +213,7 @@ main[hidden] { display:none }
 .concentration-panels table {min-width:410px;font-size:12px}
 .concentration-panels th:first-child {width:120px}
 .concentration-panels :is(th,td) {padding:7px 5px}
-.concentration-panels td {text-align:center}
+.concentration-panels thead th:not(:first-child),\n.concentration-panels td {text-align:center}
 @media(max-width:880px) {.concentration-panels {grid-template-columns:1fr}}
 </style>
 </head>
