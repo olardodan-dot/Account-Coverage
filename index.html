@@ -312,13 +312,13 @@ main[hidden] { display:none }
 <h2>Lapsed Accounts</h2>
 <p class="lapse-note">As of November 30, 2026 · Lapsed means no purchase in the last 12 months. Win-backs returned after a gap of at least 12 months.</p>
 <div class="lapse-controls">
-<label>Reporting group<select id="lapseRegion"><option value="">All groups</option><option>Atlantic</option><option>Pacific</option><option>Biopharma</option><option>Inside Sales</option></select></label>
-<label>Observed coverage<select id="lapseCoverage"><option value="">All coverage types</option><option>Inside Only</option><option>Field Only</option><option>Transitional</option><option>Unclassified</option></select></label>
+<label>Region<select id="lapseRegion"><option value="">All regions</option><option>Atlantic</option><option>Pacific</option><option>Biopharma</option><option>Inside Sales</option></select></label>
+<label>Coverage at Purchase<select id="lapseCoverage"><option value="">All coverage types</option><option>Inside Only</option><option>Field Only</option><option>Transitional</option><option>Unclassified</option></select></label>
 </div>
 <div id="lapseMetrics"></div>
-<h2 id="lapseGroupHeading">Accounts and revenue by observed reporting group</h2>
+<h2 id="lapseGroupHeading">Lapsed and Won-Back Accounts by Region</h2>
 <div class="scroll"><table class="overview" aria-labelledby="lapseGroupHeading"><thead><tr>
-<th scope="col">Reporting group</th><th scope="col">Lapsed accounts</th><th scope="col">Prior 12-month revenue (kUSD)</th><th scope="col">Won back</th><th scope="col">Revenue after return (kUSD)</th>
+<th scope="col">Region</th><th scope="col">Lapsed accounts</th><th scope="col">Prior 12-month revenue (kUSD)</th><th scope="col">Won back</th><th scope="col">Revenue after return (kUSD)</th>
 </tr></thead><tbody id="lapseGroups"></tbody></table></div>
 </section>
 <section>
@@ -329,7 +329,7 @@ main[hidden] { display:none }
 <label>Search<input id="lapseSearch" type="search" placeholder="Account name or territory"></label>
 </div>
 <div class="scroll"><table class="overview lapse-detail" aria-labelledby="lapseDetailHeading"><thead><tr>
-<th scope="col">Account</th><th scope="col">Reporting group</th><th scope="col">Reporting territory</th><th scope="col">Observed coverage</th><th scope="col">Last purchase before gap</th><th scope="col" id="lapseReturn">Return date</th><th scope="col">Inactive days</th><th scope="col" id="lapseRevenue">Prior 12-month revenue (kUSD)</th>
+<th scope="col">Account</th><th scope="col">Region</th><th scope="col">Reporting territory</th><th scope="col">Coverage at Purchase</th><th scope="col">Last purchase before gap</th><th scope="col" id="lapseReturn">Return date</th><th scope="col">Inactive days</th><th scope="col" id="lapseRevenue">Prior 12-month revenue (kUSD)</th>
 </tr></thead><tbody id="lapseRows"></tbody></table></div>
 <div class="lapse-controls"><button id="lapsePrev" type="button">Previous</button><span id="lapsePage" aria-live="polite"></span><button id="lapseNext" type="button">Next</button></div>
 </section>
