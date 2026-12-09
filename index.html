@@ -193,6 +193,19 @@ main[hidden] { display:none }
 #lapseMetrics strong {display:block;font-size:22px;color:#064b91}
 #lapsedView .lapse-detail {min-width:850px;font-size:13px}
 .lapse-detail :is(th,td) {white-space:normal;overflow-wrap:anywhere}
+
+#cpcView .core-panel { display:contents }
+#cpcView .core-panel[hidden] { display:none }
+#cpcView .core-panel > section { width:min(100%,1060px) }
+.decision-nav { display:flex; flex-wrap:wrap; gap:8px }
+.decision-nav button { font:inherit; border:1px solid #b8cfe6; color:#064b91; background:white; padding:5px 10px; border-radius:6px; cursor:pointer }
+.decision-nav button[aria-pressed=true] { background:#084f96; color:white }
+.decision-note { color:#39546e; font-size:13px; margin:8px 0 13px }
+.decision-intro { border-left:4px solid #005ca9 !important }
+.decision-bar { display:grid; grid-template-columns:minmax(95px,145px) minmax(40px,1fr) minmax(80px,115px); gap:12px; align-items:center; font-size:13px; margin:8px 0 }
+.decision-bar strong:last-child { text-align:right; font-variant-numeric:tabular-nums }
+.decision-track { height:12px; background:#eef3f8; border-radius:4px; overflow:hidden }
+.decision-track span { display:block; height:100%; background:#185792 }
 </style>
 </head>
 <body>
@@ -240,6 +253,12 @@ main[hidden] { display:none }
 </section>
 </main>
 <main id="cpcView" hidden>
+<div class="decision-nav" aria-label="Core and Strategic Accounts views">
+<button type="button" aria-pressed="true" aria-controls="coreDetail">Account Detail</button>
+<button type="button" aria-pressed="false" aria-controls="coreDecision">Coverage Decision</button>
+</div>
+<div id="coreDetail" class="core-panel">
+
 <section>
 <div class="cpc-panel-header"><h2 id="decisionHeading">Proposed Ownership by Account Tier</h2>
 <div class="cpc-controls">
@@ -305,6 +324,30 @@ main[hidden] { display:none }
 <button type="button" id="coverageShowAll" class="budget-filter" aria-expanded="false" aria-controls="coverageComparison">Show all budget lines</button>
 </details>
 </section>
+
+</div>
+<div id="coreDecision" class="core-panel" hidden>
+<section class="decision-intro">
+<h2>Where to Start the Core Account Handoff</h2>
+<p><strong>Proposed pilot:</strong> Review Field Only accounts below $100K that buy from 1–3 budget lines. Confirm receiving territory capacity and any ongoing field commitments before moving them.</p>
+<p class="decision-note">Baseline: all Core accounts at $40K–$200K average annual revenue. The Account Detail filters apply to that view.</p>
+</section>
+<section>
+<h2>1. Transitional coverage is concentrated below $100K</h2>
+<p class="decision-note" id="decisionTransitionalNote"></p>
+<div id="decisionTransitional"></div>
+</section>
+<section>
+<h2>2. Higher-revenue Field Only accounts buy across more lines</h2>
+<p class="decision-note">Share of Field Only accounts buying from 6 or more budget lines.</p>
+<div id="decisionBreadth"></div>
+</section>
+<section>
+<h2>3. Where the pilot accounts are today</h2>
+<p class="decision-note" id="decisionPilotNote"></p>
+<div id="decisionPilot"></div>
+</section>
+</div>
 </main>
 
 <main id="lapsedView" hidden>
@@ -776,6 +819,54 @@ for (const id of ["lapseRegion","lapseCoverage","lapseStatus","lapseSearch"]) {
 get("lapsePrev").addEventListener("click", () => { lapsePageIndex--; renderLapse(); });
 get("lapseNext").addEventListener("click", () => { lapsePageIndex++; renderLapse(); });
 renderLapse();
+
+const decisionButtons = [...document.querySelectorAll(".decision-nav button")];
+for (const button of decisionButtons) {
+  button.addEventListener("click", () => {
+    for (const option of decisionButtons) {
+      const active = option === button;
+      option.setAttribute("aria-pressed", String(active));
+      get(option.getAttribute("aria-controls")).hidden = !active;
+    }
+  });
+}
+function drawDecisionBars(id, rows) {
+  get(id).replaceChildren(...rows.map(([label, width, value]) => {
+    const line = element("div");
+    line.className = "decision-bar";
+    const track = element("div");
+    track.className = "decision-track";
+    track.setAttribute("aria-hidden","true");
+    const fill = element("span");
+    fill.style.width = width + "%";
+    track.append(fill);
+    line.append(element("span",label),track,element("strong",value));
+    return line;
+  }));
+}
+const decisionCore = details.filter(account => account[4]>=40 && account[4]<=200);
+const decisionBands = ["$40K–<$100K","$100K–$200K"];
+const decisionBand = (account,index) => index===0 ? account[4]<100 : account[4]>=100;
+const transitionalCore = decisionCore.filter(account => account[3]===2);
+get("decisionTransitionalNote").textContent = transitionalCore.filter(account => account[4]<100).length+" of "+transitionalCore.length+" Transitional Core accounts are below $100K.";
+drawDecisionBars("decisionTransitional", decisionBands.map((band,index) => {
+  const n = transitionalCore.filter(account => decisionBand(account,index)).length;
+  return [band,100*n/transitionalCore.length,count(n)+" CPCs"];
+}));
+const decisionField = decisionCore.filter(account => account[3]===1);
+drawDecisionBars("decisionBreadth", decisionBands.map((band,index) => {
+  const cohort = decisionField.filter(account => decisionBand(account,index));
+  const n = cohort.filter(account => account[5].length>=6).length;
+  const rate = cohort.length ? 100*n/cohort.length : 0;
+  return [band,rate,Math.round(rate)+"% ("+n+"/"+cohort.length+")"];
+}));
+const decisionPilot = decisionField.filter(account => account[4]<100 && account[5].length>=1 && account[5].length<=3);
+const decisionPilotRevenue = decisionPilot.reduce((sum,account) => sum+account[4],0);
+get("decisionPilotNote").textContent = decisionPilot.length+" candidates · "+decisionPilotRevenue.toLocaleString("en-US",{maximumFractionDigits:1})+" kUSD average annual revenue. Regions shown are their current reporting groups.";
+drawDecisionBars("decisionPilot", groupLabels.slice(0,3).map((name,index) => {
+  const n = decisionPilot.filter(account => account[0]===index).length;
+  return [name,decisionPilot.length ? 100*n/decisionPilot.length : 0,count(n)+" CPCs"];
+}));
 </script>
 </body>
 </html>
