@@ -271,13 +271,13 @@ main[hidden] { display:none }
 
 <section>
 <h2>Account Concentration by Revenue</h2>
-<p class="decision-note">December 2025–November 2026 · Each cell shows CPC count. Darker shading means a higher share within that reporting group and coverage type. The charts include 5,177 CPC and reporting group combinations with a confirmed coverage classification. The earlier overview above uses its original counts.</p>
+<p class="decision-note">Dec 2025–Nov 2026 · CPCs by revenue band. Darker cells show a higher share within each row.</p>
 <div class="concentration-panels" id="revenueConcentration"></div>
 </section>
 <section>
 <h2>Account Concentration by Budget Lines</h2>
 <div class="lapse-controls"><label>Revenue band<select id="breadthRevenueBand"></select></label></div>
-<p class="decision-note">December 2025–November 2026 · Counts eligible budget lines with positive net revenue. Shading shows the share within each row.</p>
+<p class="decision-note">Dec 2025–Nov 2026 · Budget lines with positive net revenue.</p>
 <div class="concentration-panels" id="breadthConcentration"></div>
 </section>
 </main>
@@ -290,7 +290,7 @@ main[hidden] { display:none }
 
 <section>
 <h2>Active Account Detail</h2>
-<p class="decision-note">December 2025–November 2026. CPCs are counted once per reporting group.</p>
+<p class="decision-note">Dec 2025–Nov 2026 · One count per CPC per reporting group.</p>
 <div class="lapse-controls">
 <label>Revenue band<select id="cpcCutoff"></select></label>
 <label>Reporting group<select id="activeRegion"></select></label>
@@ -354,8 +354,8 @@ main[hidden] { display:none }
 <div id="coreDecision" class="core-panel" hidden>
 <section class="decision-intro">
 <h2>Where to Start the Core Account Handoff</h2>
-<p><strong>Proposed pilot:</strong> Review Field Only accounts below $100K that buy from 1–3 budget lines. Confirm receiving territory capacity and any ongoing field commitments before moving them.</p>
-<p class="decision-note">Baseline: all Core accounts at $40K–$200K average annual revenue. The Account Detail filters apply to that view.</p>
+<p><strong>Pilot:</strong> Field Only accounts under $100K with 1–3 budget lines. Check territory capacity before moving accounts.</p>
+<p class="decision-note">Core comparison group · $40K–$200K average annual revenue.</p>
 </section>
 <section>
 <h2>1. Transitional coverage is concentrated below $100K</h2>
@@ -369,7 +369,7 @@ main[hidden] { display:none }
 </section>
 <section>
 <h2>3. How far should the handoff go?</h2>
-<p class="decision-note">Each option includes the accounts in the option above it. Bars show CPC count. Revenue is the book under review, in average annual kUSD.</p>
+<p class="decision-note">Options are cumulative. Revenue is average annual kUSD.</p>
 <div id="decisionOptions"></div>
 </section>
 <section>
@@ -393,51 +393,60 @@ main[hidden] { display:none }
 <main id="lapsedView" hidden>
 <section class="growth-summary">
 <h2>Win-back &amp; First Orders</h2>
-<p class="lapse-note">Coverage and incentive review · Lapse snapshot November 30, 2026. US lapsed accounts and US/Canada unexplored accounts.</p>
+<p class="lapse-note">Nov 30, 2026 · US lapsed CPCs · US and Canada prospects</p>
 <div class="growth-cards">
 <div><strong>4,675</strong>US lapsed CPCs</div>
 <div><strong>$25.47M</strong>Net revenue in the 12 months before lapse</div>
 <div><strong>19,624</strong>US/Canada unexplored CPCs</div>
 <div><strong>≈224</strong>Modeled first orders in 12 months</div>
 </div>
-<p><strong>Win-back:</strong> Start with the 633 accounts 12–18 months inactive. Inside Sales held coverage at last purchase for 230 of them. Confirm current assignments before outreach, especially for Transitional accounts.</p>
-<p><strong>First orders:</strong> Review the 1,962 Tier A prospects first. They are 10% of the US/Canada list and account for about 84 of 224 modeled first orders. Confirm purchase history and current ownership before counting a prospect as eligible.</p>
-<p class="lapse-note">The workbook includes 4,675 of the 5,464 lapsed CPCs in the prior dashboard. All 4,675 match on CPC ID, last purchase and revenue. The workbook omits 789 prior CPCs without specifying why. It also includes one China-coded unexplored record, excluded from the US/Canada analysis. No unexplored CPC ID matches a CPC ID from the prior lapsed list. Linked and successor IDs still need to be checked.</p>
+<p><strong>Start with</strong> 633 recent lapses and 1,962 Tier A prospects.</p>
+
+
 </section>
 <section>
 <h2>Win-back opportunity by time inactive</h2>
 <div class="scroll"><table class="overview growth-table"><thead><tr><th scope="col">Time since last purchase</th><th scope="col">Current lapsed CPCs</th><th scope="col">Pre-lapse revenue (kUSD)</th><th scope="col">Historical 12-month return rate*</th></tr></thead><tbody id="growthRecency"></tbody></table></div>
-<p class="lapse-note">*Historical rate for CPCs with under $20K average annual revenue over the 24 months before lapse, pooled across November 2022–2025 snapshots. The current list uses 12-month spend. Use the rates to prioritize outreach. A revenue forecast requires matching the population and 24-month spend calculation first.</p>
-<p>Accounts inactive 37+ months hold about 60% of prior spend. In the historical under-$20K group, about 6% of these accounts came back within a year, compared with about 25% after 12–18 months. Review high-value long-lapsed accounts individually.</p>
+<p class="lapse-note">*Historical return rates apply to CPCs averaging under $20K annually before lapse.</p>
+<p>37+ months accounts for 60% of prior spend. Review larger accounts individually.</p>
 <h3>Coverage and territory</h3>
 <div class="scroll"><table class="overview growth-table"><thead><tr><th scope="col">Reporting group at last purchase</th><th scope="col">Lapsed CPCs</th><th scope="col">12–18 months inactive</th><th scope="col">Pre-lapse revenue (kUSD)</th></tr></thead><tbody id="growthRegions"></tbody></table></div>
-<p class="lapse-note">Coverage at last purchase includes 2,785 Inside Only, 1,635 Transitional and 255 Field Only CPCs. Assign one owner per CPC before the pilot.</p>
+
 </section>
 <section>
 <h2>First-order opportunity</h2>
 <div class="scroll"><table class="overview growth-table"><thead><tr><th scope="col">Priority tier</th><th scope="col">CPCs</th><th scope="col">Modeled first orders</th><th scope="col">Modeled order rate</th><th scope="col">Workbook expected value (kUSD)</th></tr></thead><tbody id="growthPriority"></tbody></table></div>
-<p class="lapse-note">The US/Canada file has 18,364 US prospects (≈209 modeled first orders) and 1,260 Canadian prospects (≈15). Modeled first orders are the sum of account-level 12-month probabilities. These are model estimates. The workbook provides no backtest of conversion probabilities.</p>
-<p class="lapse-note">The workbook’s expected-value field sums to $1.48M for US/Canada. Multiplying the supplied probabilities by conditional first-year spend produces $4.07M. Reconcile that difference before using either figure for incentive ROI. Among 213 known 2025 converters, 33.3% landed in the predicted spend bucket, 69% landed within one bucket and spend rank correlation was 0.119.</p>
+<p class="lapse-note">US: 18,364 prospects · Canada: 1,260</p>
+<p class="lapse-note">First-order revenue estimate pending validation.</p>
 <h3>Opportunity by spending bucket</h3>
 <div class="scroll"><table class="overview growth-table"><thead><tr><th scope="col">Spending bucket</th><th scope="col">Lapsed CPCs</th><th scope="col">Pre-lapse revenue (kUSD)</th><th scope="col">Unexplored CPCs</th><th scope="col">Modeled first orders</th></tr></thead><tbody id="growthSpend"></tbody></table></div>
-<p class="lapse-note">Lapsed buckets use actual prior 12-month revenue. Unexplored buckets use modeled spend conditional on placing a first order. Use Tier A to prioritize outreach and treat individual spend estimates as provisional.</p>
+<p class="lapse-note">Lapsed: actual prior spend. Unexplored: estimated spend if the account orders.</p>
 <h3>Workload by reporting territory</h3>
 <div class="lapse-controls"><label>Find territory<input id="growthTerritorySearch" type="search" placeholder="Reporting territory or code"></label></div>
-<p class="lapse-note">Showing up to 12 matching territories, ranked by Tier A prospects. Lapsed territory comes from the last purchase. Unexplored territory comes from the supplied workbook.</p>
+<p class="lapse-note">Top 12 matches by Tier A count.</p>
 <div class="scroll"><table class="overview growth-table"><thead><tr><th scope="col">Reporting territory</th><th scope="col">Lapsed CPCs</th><th scope="col">Unexplored CPCs</th><th scope="col">Tier A CPCs</th><th scope="col">Modeled first orders</th></tr></thead><tbody id="growthTerritory"></tbody></table></div>
 </section>
 <section>
-<h2>How to test the incentive</h2>
+<h2>Incentive pilot</h2>
 <ol class="growth-actions">
-<li><strong>Freeze two eligible lists.</strong> Start with recently lapsed CPCs and verified Tier A prospects. Resolve duplicate, legacy and successor IDs before launch. For first orders, agree whether eligibility is at CPC, site or parent level.</li>
-<li><strong>Set targets from each territory’s eligible pool.</strong> Compare pilot and usual-coverage groups within similar territories and account segments. Historical return rates establish a baseline, and the comparison group measures lift.</li>
-<li><strong>Pay on verified orders.</strong> Set a qualifying order threshold, one credited owner and a reversal rule for cancellations or credits. Evaluate incremental gross profit against total payouts and outreach cost, including payouts on orders that would have happened anyway.</li>
+<li>Verify each eligible CPC and assign one owner.</li>
+<li>Set territory targets from eligible account counts. Compare pilot results with usual coverage.</li>
+<li>Pay on verified orders. Compare incremental gross profit with payouts and outreach cost.</li>
 </ol>
+<details>
+<summary>Data notes</summary>
+<ul>
+<li>The source workbook includes 4,675 of the previous 5,464 lapsed CPCs. It gives no reason for the 789 exclusions. One China-coded prospect was excluded.</li>
+<li>Historical rates pool November 2022–2025 snapshots and use 24-month average annual spend. Current lapsed buckets use 12-month spend. Align the spend windows before forecasting win-back revenue.</li>
+<li>Modeled orders sum the 12-month conversion probabilities. The workbook supplies no conversion backtest. Among 213 past converters, 33% landed in the predicted spending band and 69% within one band.</li>
+<li>The workbook’s expected value totals $1.48M. Conversion probability × conditional spend totals $4.07M. Reconcile before setting payouts.</li>
+</ul>
+</details>
 </section>
 
 <section>
 <h2>Account drill-down</h2>
-<p class="lapse-note">As of November 30, 2026 · Lapsed means no purchase in the last 12 months. Historical win-backs shown separately come from the prior dashboard and returned after a gap of at least 12 months.</p>
+<p class="lapse-note">Lapsed = 12+ months since last purchase. Win-backs are from the prior dashboard.</p>
 <div class="lapse-controls">
 <label>Region<select id="lapseRegion"><option value="">All regions</option><option>Atlantic</option><option>Pacific</option><option>Biopharma</option><option>Inside Sales</option></select></label>
 <label>Coverage at Purchase<select id="lapseCoverage"><option value="">All coverage types</option><option>Inside Only</option><option>Field Only</option><option>Transitional</option><option>Unclassified</option></select></label>
@@ -450,7 +459,7 @@ main[hidden] { display:none }
 </section>
 <section>
 <h2 id="lapseDetailHeading">Accounts for ownership review</h2>
-<p class="lapse-note">Coverage and territory come from the last purchase for lapsed accounts and the return purchase for win-backs. Confirm current assignments before deciding who should lead outreach.</p>
+<p class="lapse-note">Check current assignments before outreach.</p>
 <div class="lapse-controls">
 <label>Account status<select id="lapseStatus"><option value="0">Currently Lapsed</option><option value="1">Won Back</option></select></label>
 <label>Search<input id="lapseSearch" type="search" placeholder="Account name or territory"></label>
