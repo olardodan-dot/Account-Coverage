@@ -443,6 +443,12 @@ main[hidden] { display:none }
 <p class="lapse-note"><strong>Why this table:</strong> Use the tiers to prioritize outreach. Tier A is 10% of the prospect list and accounts for 84 of the 224 modeled first orders.</p>
 <p class="lapse-note"><strong>How it’s calculated:</strong> Add the workbook’s 12-month purchase probabilities within each tier to estimate first orders. Divide by the number of CPCs in that tier to get the modeled order rate. Expected value is the sum of the workbook’s revenue estimates.</p>
 <p class="lapse-note"><strong>Limit:</strong> The conversion probabilities haven’t been validated against actual first orders, and the revenue estimate still needs reconciliation. Use these figures to prioritize outreach before setting targets or payouts.</p>
+<h3>First-order scenarios</h3>
+<div class="scroll"><table class="overview growth-table" aria-describedby="growthScenarioNote">
+<thead><tr><th scope="col">Priority tier</th><th scope="col">Prospect CPCs</th><th scope="col">3% buy</th><th scope="col">5% buy</th><th scope="col">8% buy</th></tr></thead>
+<tbody id="growthScenarios"></tbody>
+</table></div>
+<p id="growthScenarioNote" class="lapse-note">12-month scenarios. Each column applies the same assumed rate to every tier. Counts are rounded to whole CPCs. Totals use the unrounded counts.</p>
 <h3>Opportunity by spending bucket</h3>
 <div class="scroll"><table class="overview growth-table"><thead><tr><th scope="col">Spending bucket</th><th scope="col">Lapsed CPCs</th><th scope="col">Pre-lapse revenue (kUSD)</th><th scope="col">Unexplored CPCs</th><th scope="col">Modeled first orders</th></tr></thead><tbody id="growthSpend"></tbody></table></div>
 <p class="lapse-note">Lapsed: actual prior spend. Unexplored: estimated spend if the account orders.</p>
@@ -972,6 +978,13 @@ get("growthPriority").replaceChildren(...["A","B","C"].map(tier => {
   const [cpcs,orders,revenue] = growth.priority[tier];
   return row("Tier "+tier,[count(cpcs),lapseNumber(orders),growthPercent(orders/cpcs),lapseNumber(revenue)],0);
 }));
+const scenarioRates = [0.03, 0.05, 0.08];
+const scenarioTiers = ["A", "B", "C"].map(tier => ["Tier " + tier, growth.priority[tier][0]]);
+const scenarioTotal = scenarioTiers.reduce((sum, [, cpcs]) => sum + cpcs, 0);
+get("growthScenarios").replaceChildren(
+  ...[...scenarioTiers, ["Total", scenarioTotal]].map(([tier, cpcs]) =>
+    row(tier, [count(cpcs), ...scenarioRates.map(rate => count(Math.round(cpcs * rate)))], 0))
+);
 get("growthSpend").replaceChildren(...growthSpendBands.map(band => {
   const [lapsed,revenue] = growth.lapsedSpend[band];
   const [prospects,orders] = growth.prospectSpend[band];
