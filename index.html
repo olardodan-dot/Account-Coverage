@@ -271,7 +271,7 @@ main[hidden] { display:none }
 .ownership-mix table{width:100%;font-size:12px;border-collapse:collapse;margin-top:8px}
 .ownership-mix :is(th,td){padding:3px 2px;border-bottom:1px solid #dce7ef;text-align:right}
 .ownership-mix th:first-child{text-align:left}
-.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}</style>
+.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}.regional-comparison>summary{font-size:1.15rem;font-weight:700;color:var(--navy);cursor:pointer}.regional-comparison>summary:focus-visible{outline:2px solid #00767b;outline-offset:4px}</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -616,7 +616,8 @@ main[hidden] { display:none }
 </div><p class="decision-note">Core and Strategic use the $40K+ coverage snapshot. Under $40K uses the Active Accounts view. Lapsed uses the filtered Region &amp; Rep list.</p>
 </section>
 <section>
-<h2>Inside Sales vs Field by region</h2>
+<details class="regional-comparison">
+<summary>Inside Sales vs Field by region</summary>
 <div class="lapse-controls"><label>Account group<select id="ownershipPopulation"><option value="active">Active accounts</option><option value="lapsed">Lapsed accounts</option></select></label></div>
 <p class="decision-note" id="ownershipSplitBasis"></p>
 <div class="scroll"><table class="overview" aria-label="Current and recommended account coverage by region">
@@ -626,6 +627,7 @@ main[hidden] { display:none }
 <div class="coverage-legend"><span>■ Inside Sales</span> <span style="color:#155589">■ Field</span></div>
 <div id="ownershipSplitChart"></div>
 <p class="decision-note">Current Inside Sales includes Inside Only and Transitional CPCs. Transitional accounts retain Field involvement. Reporting groups stay fixed across both scenarios. Confirm exceptions and receiving territories before making assignments.</p>
+</details>
 </section>
 </main>
 <script>
