@@ -271,7 +271,14 @@ main[hidden] { display:none }
 .ownership-mix table{width:100%;font-size:12px;border-collapse:collapse;margin-top:8px}
 .ownership-mix :is(th,td){padding:3px 2px;border-bottom:1px solid #dce7ef;text-align:right}
 .ownership-mix th:first-child{text-align:left}
-.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}.regional-comparison>summary{font-size:1.15rem;font-weight:700;color:var(--navy);cursor:pointer}.regional-comparison>summary:focus-visible{outline:2px solid #00767b;outline-offset:4px}nav.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav.views>button{width:100%;min-width:0;white-space:normal}@media(max-width:640px){nav.views{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}.regional-comparison>summary{font-size:1.15rem;font-weight:700;color:var(--navy);cursor:pointer}.regional-comparison>summary:focus-visible{outline:2px solid #00767b;outline-offset:4px}nav.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav.views>button{width:100%;min-width:0;white-space:normal}@media(max-width:640px){nav.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scenario-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.scenario-chart{padding:10px;background:#eef4fa;border-radius:7px}
+.scenario-chart h4{margin:0 0 6px}.scenario-metric{font-size:12px;margin:7px 0 3px}
+.scenario-chart .recommendation-bar span{min-width:0;padding:4px 0;font-size:10px;overflow:hidden}
+.scenario-key{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12px}
+@media(max-width:415px){.scenario-charts{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -590,11 +597,11 @@ main[hidden] { display:none }
 <div>
 <h2>Recommended account ownership</h2>
 <div class="ownership-mix">
-<h3>Active coverage · Before vs. after</h3>
-<div class="scroll"><table aria-label="Active accounts and average annual revenue before and under proposed coverage">
-<thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Before</th><th scope="colgroup" colspan="2">After</th></tr>
+<h3>Active coverage · Current vs. proposed</h3>
+<div class="scroll"><table aria-label="Active accounts and average annual revenue under current and proposed coverage">
+<thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Current</th><th scope="colgroup" colspan="2">Proposed</th></tr>
 <tr><th scope="col">CPCs</th><th scope="col">Revenue</th><th scope="col">CPCs</th><th scope="col">Revenue</th></tr></thead>
-<tbody><tr><th scope="row">Inside Only</th><td>2,167</td><td>$14.08M</td><td>4,436</td><td>$22.47M</td></tr><tr><th scope="row">Transitional</th><td>2,237</td><td>$28.90M</td><td>488</td><td>$42.15M</td></tr><tr><th scope="row">Field Only</th><td>780</td><td>$192.23M</td><td>260</td><td>$170.60M</td></tr><tr><th scope="row">Total</th><td>5,184</td><td>$235.22M</td><td>5,184</td><td>$235.22M</td></tr></tbody></table></div>
+<tbody><tr><th scope="row">Inside Only</th><td>2,167</td><td>$14.08M</td><td>4,436</td><td>$22.47M</td></tr><tr><th scope="row">Transitional</th><td>2,237</td><td>$28.90M</td><td>488</td><td>$42.15M</td></tr><tr><th scope="row">Field Only</th><td>780</td><td>$192.23M</td><td>260</td><td>$170.60M</td></tr><tr><th scope="row">Total</th><td>5,184</td><td>$235.22M</td><td>5,184</td><td>$235.22M</td></tr></tbody></table></div><div class="scenario-charts"><div class="scenario-chart"><h4>Current</h4><div class="scenario-metric">Accounts</div><div class="recommendation-bar" role="img" aria-label="Current accounts: Inside Only 41.8%, Transitional 43.2%, Field Only 15.0%"><span style="flex:2167.0 1 0;background:#00767b" title="Inside Only · 41.8%">42%</span><span style="flex:2237.0 1 0;background:#67538e" title="Transitional · 43.2%">43%</span><span style="flex:780.0 1 0;background:#155589" title="Field Only · 15.0%">15%</span></div><div class="scenario-metric">Revenue</div><div class="recommendation-bar" role="img" aria-label="Current revenue: Inside Only 6.0%, Transitional 12.3%, Field Only 81.7%"><span style="flex:14.08 1 0;background:#00767b" title="Inside Only · 6.0%">6%</span><span style="flex:28.9 1 0;background:#67538e" title="Transitional · 12.3%">12%</span><span style="flex:192.23 1 0;background:#155589" title="Field Only · 81.7%">82%</span></div></div><div class="scenario-chart"><h4>Proposed</h4><div class="scenario-metric">Accounts</div><div class="recommendation-bar" role="img" aria-label="Proposed accounts: Inside Only 85.6%, Transitional 9.4%, Field Only 5.0%"><span style="flex:4436.0 1 0;background:#00767b" title="Inside Only · 85.6%">86%</span><span style="flex:488.0 1 0;background:#67538e" title="Transitional · 9.4%">9%</span><span style="flex:260.0 1 0;background:#155589" title="Field Only · 5.0%">5%</span></div><div class="scenario-metric">Revenue</div><div class="recommendation-bar" role="img" aria-label="Proposed revenue: Inside Only 9.6%, Transitional 17.9%, Field Only 72.5%"><span style="flex:22.47 1 0;background:#00767b" title="Inside Only · 9.6%">10%</span><span style="flex:42.15 1 0;background:#67538e" title="Transitional · 17.9%">18%</span><span style="flex:170.6 1 0;background:#155589" title="Field Only · 72.5%">73%</span></div></div></div><div class="scenario-key"><span><i class="segment-dot" style="background:#00767b" aria-hidden="true"></i>Inside Only</span><span><i class="segment-dot" style="background:#67538e" aria-hidden="true"></i>Transitional</span><span><i class="segment-dot" style="background:#155589" aria-hidden="true"></i>Field Only</span></div>
 
 </div>
 </div>
