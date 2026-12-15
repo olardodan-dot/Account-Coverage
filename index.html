@@ -303,7 +303,7 @@ main[hidden] { display:none }
 .scenario-percentages span{border:0;border-radius:4px;background:#f1f5fa;padding:2px 0}
 .scenario-percentages span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;background:var(--segment);vertical-align:2px}
 .scenario-key{gap:6px 14px}
-</style>
+.rr-nav{flex-wrap:wrap}#rrLapsedPlan .overview{margin:8px 0}#rrLapsedPlan th,#rrLapsedPlan td{white-space:normal}#rrLapsedPlan td:last-child{text-align:left}</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -475,6 +475,7 @@ main[hidden] { display:none }
 <section class="rr-nav" aria-label="Win-back and first orders views">
 <button type="button" aria-controls="rrOverview" aria-pressed="true">Overview</button>
 <button type="button" aria-controls="rrPanel" aria-pressed="false">Region &amp; Rep</button>
+<button type="button" aria-controls="rrLapsedPlan" aria-pressed="false">Lapsed Coverage Plan</button>
 </section>
 <div id="rrOverview">
 
@@ -614,6 +615,37 @@ main[hidden] { display:none }
 <tbody id="rrRows"></tbody></table></div>
 <div class="lapse-controls"><button type="button" id="rrPrev">Previous</button><span id="rrPage" aria-live="polite"></span><button type="button" id="rrNext">Next</button></div>
 </section>
+</div>
+<div id="rrLapsedPlan" hidden>
+<section>
+<div class="ownership-preview">
+<div>
+<h2>Lapsed coverage recommendation</h2>
+<p class="decision-note">4,660 US lapsed CPCs in scope · $25.44M prior 12-month revenue</p>
+<div class="scroll"><table class="overview" aria-label="Lapsed accounts by coverage at last purchase and proposed outreach">
+<thead><tr><th scope="col">Coverage at last purchase</th><th scope="col">CPCs</th><th scope="col">Pre-lapse revenue</th><th scope="col">Proposed outreach</th></tr></thead>
+<tbody><tr><th scope="row">Inside Only</th><td>2,785</td><td>$12.54M</td><td>Inside Sales leads outreach.</td></tr><tr><th scope="row">Transitional</th><td>1,621</td><td>$9.88M</td><td>Confirm one lead and agree where Field supports.</td></tr><tr><th scope="row">Field Only</th><td>254</td><td>$3.02M</td><td>Confirm the current Field owner before outreach.</td></tr></tbody></table></div>
+</div>
+<div class="ownership-chart">
+<h3>Where to start</h3>
+<dl>
+<div><dt>12–18 months inactive <small>632 CPCs</small></dt><dd>First group to review</dd></div>
+<div><dt>Choose the pilot list</dt><dd>Confirm rep capacity and prioritize by prior spend and relationship.</dd></div>
+<div><dt>Measure results</dt><dd>Track returning accounts and recovered revenue against usual coverage.</dd></div>
+</dl>
+</div>
+</div>
+<h3>Lapsed accounts by time inactive</h3>
+<div class="scroll"><table class="overview" aria-label="Lapsed accounts and prior revenue by inactivity">
+<thead><tr><th scope="col">Time since last purchase</th><th scope="col">CPCs</th><th scope="col">Pre-lapse revenue</th></tr></thead>
+<tbody><tr><th scope="row">12–18 months</th><td>632</td><td>$3.53M</td></tr><tr><th scope="row">19–24 months</th><td>452</td><td>$2.04M</td></tr><tr><th scope="row">25–36 months</th><td>811</td><td>$4.73M</td></tr><tr><th scope="row">37+ months</th><td>2,765</td><td>$15.14M</td></tr></tbody></table></div>
+</section>
+<section><details class="regional-comparison">
+<summary>Lapsed coverage by region</summary>
+<div class="scroll"><table class="overview" aria-label="Lapsed accounts by region and prior coverage">
+<thead><tr><th scope="col">Region</th><th scope="col">Inside Only</th><th scope="col">Transitional</th><th scope="col">Field Only</th><th scope="col">Total CPCs</th><th scope="col">12–18 months inactive</th></tr></thead>
+<tbody><tr><th scope="row">Atlantic</th><td>0</td><td>744</td><td>117</td><td>861</td><td>167</td></tr><tr><th scope="row">Pacific</th><td>0</td><td>793</td><td>128</td><td>921</td><td>180</td></tr><tr><th scope="row">Biopharma</th><td>0</td><td>84</td><td>9</td><td>93</td><td>55</td></tr><tr><th scope="row">INSS</th><td>2,785</td><td>0</td><td>0</td><td>2,785</td><td>230</td></tr></tbody></table></div>
+</details></section>
 </div>
 </main>
 <main id="recommendationView" hidden>
