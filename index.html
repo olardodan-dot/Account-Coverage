@@ -249,6 +249,14 @@ main[hidden] { display:none }
 .rr-notes {margin-top:12px}
 .rr-notes summary {cursor:pointer}
 .rr-tag {display:inline-block;border-radius:4px;background:#e8f1fa;color:#14456e;padding:2px 6px;white-space:nowrap}
+
+.recommendation-grid,.recommendation-key {display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+.recommendation-grid article,.recommendation-key div {background:#edf5fc;border-radius:8px;padding:12px}
+.recommendation-grid h3 {margin:0 0 8px;font-size:15px}
+.recommendation-grid p,.recommendation-key dd {margin:6px 0 0}
+.recommendation-bar {display:flex;border-radius:6px;overflow:hidden}
+.recommendation-bar span {text-align:center;color:white;padding:8px 0;font-weight:700}
+.recommendation-key dt {font-weight:700}
 </style>
 </head>
 <body>
@@ -257,6 +265,7 @@ main[hidden] { display:none }
 <button type="button" aria-pressed="true" aria-controls="coverageView">Coverage overview</button>
 <button type="button" aria-pressed="false" aria-controls="cpcView">Active Accounts</button>
 <button type="button" aria-pressed="false" aria-controls="lapsedView">Win-back &amp; First Orders</button>
+<button type="button" aria-pressed="false" aria-controls="recommendationView">Coverage Recommendation</button>
 </nav>
 <main id="coverageView">
 <section>
@@ -560,6 +569,31 @@ main[hidden] { display:none }
 <div class="lapse-controls"><button type="button" id="rrPrev">Previous</button><span id="rrPage" aria-live="polite"></span><button type="button" id="rrNext">Next</button></div>
 </section>
 </div>
+</main>
+<main id="recommendationView" hidden>
+<section>
+<h2>Recommended account ownership</h2>
+<p>Use annual revenue to set the default owner. Keep Field involved where relationships or on-site support require it.</p>
+<div class="recommendation-grid">
+<article><h3>Strategic · Above $200K</h3><strong>Field Sales leads</strong><p>Field owns the account plan. Inside Sales supports routine follow-up.</p></article>
+<article><h3>Core · $40K–$200K</h3><strong>Inside Sales leads by default</strong><p>Name an Inside Sales lead for Transitional accounts. Agree where Field stays involved.</p></article>
+<article><h3>Active · Under $40K</h3><strong>Inside Sales leads</strong><p>Bring in Field for specific opportunities, on-site needs, or strategic relationships.</p></article>
+<article><h3>Lapsed · 12+ months</h3><strong>Inside Sales starts outreach</strong><p>Start with recent lapses. Review high-value former customers and established Field relationships for Field-led outreach.</p></article>
+</div>
+</section>
+<section>
+<h2>Start with Core</h2>
+<p><strong>273 of 488 Core accounts (56%)</strong> already have Inside Sales involvement.</p>
+<div class="recommendation-bar" role="img" aria-label="Of 488 Core accounts, 66 are Inside Only, 207 Transitional, and 215 Field Only">
+<span style="flex:66;background:#00767b">66</span><span style="flex:207;background:#67538e">207</span><span style="flex:215;background:#155589">215</span>
+</div>
+<dl class="recommendation-key">
+<div><dt>66 Inside Only</dt><dd>Keep current ownership.</dd></div>
+<div><dt>207 Transitional</dt><dd>Confirm the lead and agree where Field support is needed.</dd></div>
+<div><dt>215 Field Only</dt><dd>Review for selective handoff. Start below $100K with accounts buying from 1–3 budget lines.</dd></div>
+</dl>
+<p class="decision-note">Core counts reflect the $40K+ dashboard snapshot. The final split depends on the handoff review.</p>
+</section>
 </main>
 <script>
 const data = {
