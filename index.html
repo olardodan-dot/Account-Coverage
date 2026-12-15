@@ -257,7 +257,21 @@ main[hidden] { display:none }
 .recommendation-bar {display:flex;border-radius:6px;overflow:hidden}
 .recommendation-bar span {text-align:center;color:white;padding:8px 0;font-weight:700}
 .recommendation-key dt {font-weight:700}
-.split-chart-group{margin:14px 0}.split-chart-line{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:8px;margin-top:4px}.split-chart-line .recommendation-bar span{min-width:0;overflow:hidden;font-size:12px;padding:4px 0}.segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.segment-bar span{min-width:0;height:12px;padding:0}.segment-legend{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:8px 0;font-size:12px}.segment-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}@media(max-width:650px){.segment-grid{grid-template-columns:1fr}}</style>
+.split-chart-group{margin:14px 0}.split-chart-line{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:8px;margin-top:4px}.split-chart-line .recommendation-bar span{min-width:0;overflow:hidden;font-size:12px;padding:4px 0}.segment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.segment-bar span{min-width:0;height:12px;padding:0}.segment-legend{display:flex;flex-wrap:wrap;gap:4px 12px;list-style:none;padding:0;margin:8px 0;font-size:12px}.segment-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}@media(max-width:650px){.segment-grid{grid-template-columns:1fr}}
+.ownership-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,1.35fr);gap:24px;align-items:start;margin-bottom:20px}
+.ownership-chart h3{margin:0 0 8px}
+.ownership-chart dl{display:grid;gap:5px;margin:0}
+.ownership-chart dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:8px;align-items:center;background:#e7f4f3;border-left:5px solid #00767b;border-radius:5px;padding:8px 10px}
+.ownership-chart dl>.field-lead{background:#e8f0f8;border-left-color:#155589}
+.ownership-chart dt,.ownership-chart dd{font-weight:650;margin:0}
+.ownership-chart small{display:block;font-weight:400;color:#39546e}
+@media(max-width:720px){.ownership-preview{grid-template-columns:1fr;gap:8px}}
+.core-cutoff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.ownership-chart dd>span{display:block}.ownership-chart dd>span+span{margin-top:4px}.ownership-chart .ownership-alternative{margin-top:8px;padding-top:7px;border-top:1px solid #b9d5d3;font-size:12px;font-weight:400;line-height:1.4}
+.ownership-mix{margin-top:14px}.ownership-mix h3{margin:0 0 8px;font-size:14px}
+.ownership-mix table{width:100%;font-size:12px;border-collapse:collapse;margin-top:8px}
+.ownership-mix :is(th,td){padding:3px 2px;border-bottom:1px solid #dce7ef;text-align:right}
+.ownership-mix th:first-child{text-align:left}
+.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -572,13 +586,33 @@ main[hidden] { display:none }
 </main>
 <main id="recommendationView" hidden>
 <section>
+<div class="ownership-preview">
+<div>
 <h2>Recommended account ownership</h2>
-<p>Use annual revenue to set the default owner. Keep Field involved where relationships or on-site support require it.</p>
+<div class="ownership-mix">
+<h3>Active coverage · Before vs. after</h3>
+<div class="scroll"><table aria-label="Active accounts and average annual revenue before and under proposed coverage">
+<thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Before</th><th scope="colgroup" colspan="2">After</th></tr>
+<tr><th scope="col">CPCs</th><th scope="col">Revenue</th><th scope="col">CPCs</th><th scope="col">Revenue</th></tr></thead>
+<tbody><tr><th scope="row">Inside Only</th><td>2,167</td><td>$14.08M</td><td>4,436</td><td>$22.47M</td></tr><tr><th scope="row">Transitional</th><td>2,237</td><td>$28.90M</td><td>488</td><td>$42.15M</td></tr><tr><th scope="row">Field Only</th><td>780</td><td>$192.23M</td><td>260</td><td>$170.60M</td></tr><tr><th scope="row">Total</th><td>5,184</td><td>$235.22M</td><td>5,184</td><td>$235.22M</td></tr></tbody></table></div>
+
+</div>
+</div>
+<div class="ownership-chart" aria-label="Recommended lead by account segment">
+<h3>Who leads?</h3>
+<dl>
+<div class="field-lead"><dt>Above $200K (Strategic) <small>260 CPCs<br>$170.60M avg. annual revenue</small></dt><dd>Field Only</dd></div>
+<div><dt>$40K–$200K (Core) <small>488 CPCs · Transitional coverage<br>$42.15M avg. annual revenue</small></dt><dd><span>338 Inside Sales leads <small>Below $100K · $21.34M</small></span><span>150 Field leads <small>$100K and above · $20.81M</small></span><span class="ownership-alternative"><strong>Or assign by account.</strong> Field and Inside Sales agree who leads and what support each team provides.</span></dd></div>
+<div><dt>Under $40K (Active) <small>4,436 CPCs<br>$22.47M avg. annual revenue</small></dt><dd>Inside Only</dd></div>
+<div><dt>12+ months since last purchase (Lapsed) <small>4,660 CPCs<br>$25.44M pre-lapse revenue</small></dt><dd>Coverage at last purchase<small>2,785 Inside Only · 1,621 Transitional · 254 Field Only</small></dd></div>
+</dl>
+</div>
+</div>
 <div class="recommendation-grid segment-grid">
-<article><h3>Strategic · Above $200K</h3><strong>Field Sales leads</strong><p class="decision-note">260 CPCs · Current coverage</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 4, Transitional 6, Field Only 250"><span style="flex:4;background:#00767b"></span><span style="flex:6;background:#67538e"></span><span style="flex:250;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>4</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>6</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>250</strong></li></ul><p>Review Strategic accounts with Inside Only or Transitional coverage for Field ownership.</p></article>
-<article><h3>Core · $40K–$200K</h3><strong>Inside Sales leads by default</strong><p class="decision-note">488 CPCs · Current coverage</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 66, Transitional 207, Field Only 215"><span style="flex:66;background:#00767b"></span><span style="flex:207;background:#67538e"></span><span style="flex:215;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>66</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>207</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>215</strong></li></ul><p>Clarify Field support for 207 Transitional accounts. Review 215 Field Only accounts for selective handoff, starting below $100K with 1–3 budget lines.</p></article>
-<article><h3>Active · Under $40K</h3><strong>Inside Sales leads</strong><p class="decision-note">4,436 CPCs · Current coverage</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 2,097, Transitional 2,024, Field Only 315"><span style="flex:2097;background:#00767b"></span><span style="flex:2024;background:#67538e"></span><span style="flex:315;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>2,097</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>2,024</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>315</strong></li></ul><p>Review accounts with Field involvement for Inside Sales ownership. Keep Field support where needed.</p></article>
-<article><h3>Lapsed · 12+ months</h3><strong>Inside Sales starts outreach</strong><p class="decision-note">4,660 CPCs · Coverage at last purchase</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 2,785, Transitional 1,621, Field Only 254"><span style="flex:2785;background:#00767b"></span><span style="flex:1621;background:#67538e"></span><span style="flex:254;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>2,785</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>1,621</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>254</strong></li></ul><p>Start with recent lapses. Review high-value accounts and established Field relationships for Field-led outreach.</p></article>
+<article><h3>Above $200K (Strategic)</h3><strong>Field Only by default</strong><p class="decision-note">260 CPCs · Current coverage</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 4, Transitional 6, Field Only 250"><span style="flex:4;background:#00767b"></span><span style="flex:6;background:#67538e"></span><span style="flex:250;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>4</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>6</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>250</strong></li></ul><p>Review Strategic accounts with Inside Only or Transitional coverage for Field ownership.</p></article>
+<article><h3>$40K–$200K (Core)</h3><strong>Inside Sales below $100K · Field at $100K+</strong><p class="decision-note">488 CPCs · Current coverage</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 66, Transitional 207, Field Only 215"><span style="flex:66;background:#00767b"></span><span style="flex:207;background:#67538e"></span><span style="flex:215;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>66</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>207</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>215</strong></li></ul><p>Below $100K, clarify Field support for 186 Transitional accounts and review 99 Field Only accounts for handoff. At $100K and above, review 34 accounts for Field ownership.</p></article>
+<article><h3>Under $40K (Active)</h3><strong>Inside Only by default</strong><p class="decision-note">4,436 CPCs · Current coverage</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 2,097, Transitional 2,024, Field Only 315"><span style="flex:2097;background:#00767b"></span><span style="flex:2024;background:#67538e"></span><span style="flex:315;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>2,097</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>2,024</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>315</strong></li></ul><p>Review accounts with Field involvement for Inside Sales ownership. Keep Field support where needed.</p></article>
+<article><h3>12+ months since last purchase (Lapsed)</h3><strong>Start with coverage at last purchase</strong><p class="decision-note">4,660 CPCs · Coverage at last purchase</p><div class="recommendation-bar segment-bar" role="img" aria-label="Inside Only 2,785, Transitional 1,621, Field Only 254"><span style="flex:2785;background:#00767b"></span><span style="flex:1621;background:#67538e"></span><span style="flex:254;background:#155589"></span></div><ul class="segment-legend"><li><span class="segment-dot" style="background:#00767b" aria-hidden="true"></span>Inside Only <strong>2,785</strong></li><li><span class="segment-dot" style="background:#67538e" aria-hidden="true"></span>Transitional <strong>1,621</strong></li><li><span class="segment-dot" style="background:#155589" aria-hidden="true"></span>Field Only <strong>254</strong></li></ul><p>Start with recent lapses. Review high-value accounts and established Field relationships for Field-led outreach.</p></article>
 </div><p class="decision-note">Core and Strategic use the $40K+ coverage snapshot. Under $40K uses the Active Accounts view. Lapsed uses the filtered Region &amp; Rep list.</p>
 </section>
 <section>
@@ -1383,8 +1417,8 @@ const splitPercent = (n,total) => total ? (100*n/total).toFixed(1)+"%" : "—";
 function renderOwnershipSplit() {
   const lapsed = get("ownershipPopulation").value === "lapsed";
   const records = lapsed
-    ? rrAccounts.filter(a => a[4] === "Lapsed").map(a => [a[1] === "INSS" ? "Inside Sales" : a[1], a[9] !== "Field Only", true])
-    : activeDetails.map(a => [groupLabels[a[0]], a[3] !== 1, a[4] <= 200]);
+    ? rrAccounts.filter(a => a[4] === "Lapsed").map(a => [a[1] === "INSS" ? "Inside Sales" : a[1], a[9] !== "Field Only", a[9] !== "Field Only"])
+    : activeDetails.map(a => [groupLabels[a[0]], a[3] !== 1, a[4] < 100]);
   const tally = new Map(splitNames.map(region => [region,[0,0,0]]));
   for (const [region,currentInside,recommendedInside] of records) {
     const totals = tally.get(region);
@@ -1397,8 +1431,8 @@ function renderOwnershipSplit() {
   get("ownershipSplitRows").replaceChildren(...[...tally,["Total",total]].map(([region,[n,current,recommended]]) =>
     row(region,[count(n),cell(current,n),cell(n-current,n),cell(recommended,n),cell(n-recommended,n)],0)));
   get("ownershipSplitBasis").textContent = lapsed
-    ? "Current uses coverage at last purchase. Recommended shows Inside Sales leading initial outreach, with Field exceptions subject to review."
-    : "Recommended default scenario assigns accounts at $200K and below to Inside Sales, and accounts above $200K to Field, using the Active Accounts revenue basis.";
+    ? "Use coverage at last purchase as the starting point and confirm current assignments before outreach. Transitional accounts retain Field involvement."
+    : "Recommended default scenario assigns accounts below $100K to Inside Sales and accounts at $100K and above to Field, using the Active Accounts revenue basis.";
   get("ownershipSplitChart").replaceChildren(...[...tally].map(([region,[n,current,recommended]]) => {
     const group = element("div");
     group.className = "split-chart-group";
