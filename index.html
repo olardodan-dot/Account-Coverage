@@ -303,7 +303,25 @@ main[hidden] { display:none }
 .scenario-percentages span{border:0;border-radius:4px;background:#f1f5fa;padding:2px 0}
 .scenario-percentages span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;background:var(--segment);vertical-align:2px}
 .scenario-key{gap:6px 14px}
-.rr-nav{flex-wrap:wrap}#rrLapsedPlan .overview{margin:8px 0}#rrLapsedPlan th,#rrLapsedPlan td{white-space:normal}#rrLapsedPlan td:last-child{text-align:left}</style>
+.rr-nav{flex-wrap:wrap}#rrLapsedPlan .overview{margin:8px 0}#rrLapsedPlan th,#rrLapsedPlan td{white-space:normal}#rrLapsedPlan td:last-child{text-align:left}
+#lapsedView #rrLapsedPlan>section{width:100%}
+#rrLapsedPlan .overview{width:100%;min-width:0;margin:0}
+#rrLapsedPlan .overview :is(th,td){padding:9px 12px}
+#rrLapsedPlan .overview thead th:last-child,#rrLapsedPlan .overview tbody td:last-child{background:inherit;border-left:0}
+#rrLapsedPlan .overview td:last-child{font-weight:400}
+#rrLapsedPlan .overview[aria-label$="proposed outreach"] :is(th,td):last-child{text-align:left;width:42%}
+#rrLapsedPlan .overview td:last-child:not(:nth-child(4)){text-align:right}
+#rrLapsedPlan h2{margin-bottom:12px}
+#rrLapsedPlan h3{margin:16px 0 8px}
+.lapsed-plan-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lapsed-plan-metrics div{background:#edf5fc;border-radius:8px;padding:12px}
+.lapsed-plan-metrics strong{display:block;font-size:23px;color:#084b80}
+.lapsed-plan-metrics span{font-size:13px}
+.lapsed-plan-pilot{margin-top:14px;padding:10px 13px;border-left:4px solid #00767b;background:#eef7f6;border-radius:5px}
+#rrLapsedPlan .lapsed-plan-pilot h3{margin:0 0 5px}
+.lapsed-plan-pilot ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 26px;margin:0;padding-left:20px;font-size:13px}
+@media(max-width:600px){.lapsed-plan-metrics,.lapsed-plan-pilot ol{grid-template-columns:1fr}#rrLapsedPlan .overview :is(th,td){padding:5px 4px;font-size:12px}}
+</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -618,23 +636,24 @@ main[hidden] { display:none }
 </div>
 <div id="rrLapsedPlan" hidden>
 <section>
-<div class="ownership-preview">
-<div>
-<h2>Lapsed coverage recommendation</h2>
-<p class="decision-note">4,660 US lapsed CPCs in scope · $25.44M prior 12-month revenue</p>
+<h2>Lapsed Coverage Plan</h2>
+<div class="lapsed-plan-metrics">
+<div><strong>4,660</strong><span>US lapsed accounts</span></div>
+<div><strong>$25.44M</strong><span>Revenue in the 12 months before lapse</span></div>
+<div><strong>632</strong><span>Accounts inactive for 12–18 months</span></div>
+</div>
+<div class="lapsed-plan-pilot">
+<h3>Pilot outreach</h3>
+<ol>
+<li>Review accounts inactive for 12–18 months first.</li>
+<li>Prioritize by prior spend and relationship. Confirm rep capacity.</li>
+<li>Track returning accounts and recovered revenue against usual coverage.</li>
+</ol>
+</div>
+<h3>Who leads outreach?</h3>
 <div class="scroll"><table class="overview" aria-label="Lapsed accounts by coverage at last purchase and proposed outreach">
 <thead><tr><th scope="col">Coverage at last purchase</th><th scope="col">CPCs</th><th scope="col">Pre-lapse revenue</th><th scope="col">Proposed outreach</th></tr></thead>
 <tbody><tr><th scope="row">Inside Only</th><td>2,785</td><td>$12.54M</td><td>Inside Sales leads outreach.</td></tr><tr><th scope="row">Transitional</th><td>1,621</td><td>$9.88M</td><td>Confirm one lead and agree where Field supports.</td></tr><tr><th scope="row">Field Only</th><td>254</td><td>$3.02M</td><td>Confirm the current Field owner before outreach.</td></tr></tbody></table></div>
-</div>
-<div class="ownership-chart">
-<h3>Where to start</h3>
-<dl>
-<div><dt>12–18 months inactive <small>632 CPCs</small></dt><dd>First group to review</dd></div>
-<div><dt>Choose the pilot list</dt><dd>Confirm rep capacity and prioritize by prior spend and relationship.</dd></div>
-<div><dt>Measure results</dt><dd>Track returning accounts and recovered revenue against usual coverage.</dd></div>
-</dl>
-</div>
-</div>
 <h3>Lapsed accounts by time inactive</h3>
 <div class="scroll"><table class="overview" aria-label="Lapsed accounts and prior revenue by inactivity">
 <thead><tr><th scope="col">Time since last purchase</th><th scope="col">CPCs</th><th scope="col">Pre-lapse revenue</th></tr></thead>
