@@ -257,7 +257,7 @@ main[hidden] { display:none }
 .recommendation-bar {display:flex;border-radius:6px;overflow:hidden}
 .recommendation-bar span {text-align:center;color:white;padding:8px 0;font-weight:700}
 .recommendation-key dt {font-weight:700}
-</style>
+.split-chart-group{margin:14px 0}.split-chart-line{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;gap:8px;margin-top:4px}.split-chart-line .recommendation-bar span{min-width:0;overflow:hidden;font-size:12px;padding:4px 0}</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -593,6 +593,18 @@ main[hidden] { display:none }
 <div><dt>215 Field Only</dt><dd>Review for selective handoff. Start below $100K with accounts buying from 1–3 budget lines.</dd></div>
 </dl>
 <p class="decision-note">Core counts reflect the $40K+ dashboard snapshot. The final split depends on the handoff review.</p>
+</section>
+<section>
+<h2>Inside Sales vs Field by region</h2>
+<div class="lapse-controls"><label>Account group<select id="ownershipPopulation"><option value="active">Active accounts</option><option value="lapsed">Lapsed accounts</option></select></label></div>
+<p class="decision-note" id="ownershipSplitBasis"></p>
+<div class="scroll"><table class="overview" aria-label="Current and recommended account coverage by region">
+<thead><tr><th scope="col">Reporting group</th><th scope="col">CPCs</th><th scope="col">Current Inside Sales</th><th scope="col">Current Field</th><th scope="col">Recommended Inside Sales</th><th scope="col">Recommended Field</th></tr></thead>
+<tbody id="ownershipSplitRows"></tbody></table></div>
+<h3>Share of accounts by team</h3>
+<div class="coverage-legend"><span>■ Inside Sales</span> <span style="color:#155589">■ Field</span></div>
+<div id="ownershipSplitChart"></div>
+<p class="decision-note">Current Inside Sales includes Inside Only and Transitional CPCs. Transitional accounts retain Field involvement. Reporting groups stay fixed across both scenarios. Confirm exceptions and receiving territories before making assignments.</p>
 </section>
 </main>
 <script>
@@ -1379,6 +1391,53 @@ for (const button of rrButtons) {
 rrRefreshOptions();
 rrRender();
 
+const splitNames = ["Pacific", "Atlantic", "Biopharma", "Inside Sales"];
+const splitPercent = (n,total) => total ? (100*n/total).toFixed(1)+"%" : "—";
+function renderOwnershipSplit() {
+  const lapsed = get("ownershipPopulation").value === "lapsed";
+  const records = lapsed
+    ? rrAccounts.filter(a => a[4] === "Lapsed").map(a => [a[1] === "INSS" ? "Inside Sales" : a[1], a[9] !== "Field Only", true])
+    : activeDetails.map(a => [groupLabels[a[0]], a[3] !== 1, a[4] <= 200]);
+  const tally = new Map(splitNames.map(region => [region,[0,0,0]]));
+  for (const [region,currentInside,recommendedInside] of records) {
+    const totals = tally.get(region);
+    totals[0]++;
+    totals[1] += Number(currentInside);
+    totals[2] += Number(recommendedInside);
+  }
+  const total = [...tally.values()].reduce((sum,r) => sum.map((n,i) => n+r[i]),[0,0,0]);
+  const cell = (n,denominator) => count(n)+" ("+splitPercent(n,denominator)+")";
+  get("ownershipSplitRows").replaceChildren(...[...tally,["Total",total]].map(([region,[n,current,recommended]]) =>
+    row(region,[count(n),cell(current,n),cell(n-current,n),cell(recommended,n),cell(n-recommended,n)],0)));
+  get("ownershipSplitBasis").textContent = lapsed
+    ? "Current uses coverage at last purchase. Recommended shows Inside Sales leading initial outreach, with Field exceptions subject to review."
+    : "Recommended default scenario assigns accounts at $200K and below to Inside Sales, and accounts above $200K to Field, using the Active Accounts revenue basis.";
+  get("ownershipSplitChart").replaceChildren(...[...tally].map(([region,[n,current,recommended]]) => {
+    const group = element("div");
+    group.className = "split-chart-group";
+    group.append(element("strong",region));
+    for (const [label,inside] of [["Current",current],["Recommended",recommended]]) {
+      const line = element("div");
+      line.className = "split-chart-line";
+      const bar = element("div");
+      bar.className = "recommendation-bar";
+      bar.setAttribute("role","img");
+      bar.setAttribute("aria-label",label+": Inside Sales "+splitPercent(inside,n)+", Field "+splitPercent(n-inside,n));
+      for (const [value,color] of [[inside,"#00767b"],[n-inside,"#155589"]]) {
+        if (!value) continue;
+        const band = element("span",splitPercent(value,n));
+        band.style.flex = value;
+        band.style.background = color;
+        bar.append(band);
+      }
+      line.append(element("span",label),bar);
+      group.append(line);
+    }
+    return group;
+  }));
+}
+get("ownershipPopulation").addEventListener("change",renderOwnershipSplit);
+renderOwnershipSplit();
 </script>
 </body>
 </html>
