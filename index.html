@@ -321,7 +321,7 @@ main[hidden] { display:none }
 #rrLapsedPlan .lapsed-plan-pilot h3{margin:0 0 5px}
 .lapsed-plan-pilot ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 26px;margin:0;padding-left:20px;font-size:13px}
 @media(max-width:600px){.lapsed-plan-metrics,.lapsed-plan-pilot ol{grid-template-columns:1fr}#rrLapsedPlan .overview :is(th,td){padding:5px 4px;font-size:12px}}
-</style>
+.split100-metric{margin-top:12px}.split100-metric>strong{display:block;margin-bottom:4px}.split100-metric .recommendation-bar span{min-width:0;white-space:nowrap}.split100-metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -667,7 +667,9 @@ main[hidden] { display:none }
 </details></section>
 </div>
 </main>
-<main id="recommendationView" hidden>
+<main id="recommendationView" hidden><section class="rr-nav" aria-label="Coverage recommendation views"><button type="button" data-recommendation-panel="recOriginal" aria-pressed="true">Recommendation</button><button type="button" data-recommendation-panel="recSplit100" aria-pressed="false">$100K Split</button></section>
+<div id="recOriginal">
+
 <section>
 <div class="ownership-preview">
 <div>
@@ -712,6 +714,24 @@ main[hidden] { display:none }
 <p class="decision-note">Current Inside Sales includes Inside Only and Transitional CPCs. Transitional accounts retain Field involvement. Reporting groups stay fixed across both scenarios. Confirm exceptions and receiving territories before making assignments.</p>
 </details>
 </section>
+</div>
+<div id="recSplit100" hidden>
+<section>
+<h2>$100K revenue split</h2>
+<p>Field leads at $100K and above. Inside Sales leads below $100K.</p>
+<div class="recommendation-grid split100-metrics">
+<article><h3>Inside Sales</h3><strong>4,774 account assignments</strong><p>$43.81M annual revenue</p></article>
+<article><h3>Field Sales</h3><strong>410 account assignments</strong><p>$191.40M annual revenue</p></article>
+</div>
+<div class="split100-metric"><strong>Share of account assignments</strong><div class="recommendation-bar" role="img" aria-label="Inside Sales 92.1%, Field 7.9%"><span style="flex:4774 1 0;background:#00767b">92.1%</span><span style="flex:410 1 0;background:#155589">7.9%</span></div></div>
+<div class="split100-metric"><strong>Share of revenue</strong><div class="recommendation-bar" role="img" aria-label="Inside Sales 18.6%, Field 81.4%"><span style="flex:43811.612555 1 0;background:#00767b">18.6%</span><span style="flex:191403.69534 1 0;background:#155589">81.4%</span></div></div>
+<div class="scenario-key"><span><i class="segment-dot" style="background:#00767b" aria-hidden="true"></i>Inside Sales</span><span><i class="segment-dot" style="background:#155589" aria-hidden="true"></i>Field</span></div>
+<h3>Split by reporting group</h3>
+<div class="scroll"><table class="overview" aria-label="Proposed $100K split by reporting group"><thead><tr><th scope="col">Reporting group</th><th scope="col">Inside Sales assignments</th><th scope="col">Inside Sales revenue</th><th scope="col">Field assignments</th><th scope="col">Field revenue</th></tr></thead><tbody><tr><th scope="row">Pacific</th><td>1,074 (88.7%)</td><td>$13.12M</td><td>137 (11.3%)</td><td>$60.69M</td></tr><tr><th scope="row">Atlantic</th><td>1,161 (86.8%)</td><td>$12.43M</td><td>176 (13.2%)</td><td>$81.46M</td></tr><tr><th scope="row">Biopharma</th><td>389 (82.9%)</td><td>$8.35M</td><td>80 (17.1%)</td><td>$45.08M</td></tr><tr><th scope="row">Inside Sales</th><td>2,150 (99.2%)</td><td>$9.92M</td><td>17 (0.8%)</td><td>$4.17M</td></tr><tr><th scope="row">Total</th><td>4,774 (92.1%)</td><td>$43.81M</td><td>410 (7.9%)</td><td>$191.40M</td></tr></tbody></table></div>
+<p><strong>Potential handoffs.</strong> 414 Field Only assignments move toward an Inside Sales lead. 44 assignments with Inside Sales involvement move toward a Field lead.</p>
+<p class="decision-note">Same 5,184 active assignments and revenue basis as the recommendation. Reporting groups stay fixed. This scenario uses the $100K cutoff for every active assignment.</p>
+</section>
+</div>
 </main>
 <script>
 const data = {
@@ -1544,6 +1564,16 @@ function renderOwnershipSplit() {
 }
 get("ownershipPopulation").addEventListener("change",renderOwnershipSplit);
 renderOwnershipSplit();
+const recommendationTabs = [...document.querySelectorAll("[data-recommendation-panel]")];
+for (const button of recommendationTabs) {
+  button.addEventListener("click", () => {
+    for (const tab of recommendationTabs) {
+      const selected = tab === button;
+      tab.setAttribute("aria-pressed", String(selected));
+      document.getElementById(tab.dataset.recommendationPanel).hidden = !selected;
+    }
+  });
+}
 </script>
 </body>
 </html>
