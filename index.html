@@ -348,6 +348,14 @@ main[hidden] { display:none }
 .coverage-pilot-mix span{font-weight:650}
 .coverage-pilot-mix p{margin:5px 0 0}
 @media(max-width:700px){.coverage-evidence-grid,.coverage-pilot-mix{grid-template-columns:1fr}}
+
+.cutoff-band{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,3fr);gap:12px;align-items:center;margin:12px 0}
+.cutoff-band small{display:block;color:#39546e}.cutoff-band .recommendation-bar span{height:12px;padding:0;min-width:0}
+.cutoff-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px;text-align:center;font-size:12px}
+.cutoff-values span{border-bottom:2px solid}
+.revenue-cutoffs .overview thead tr:first-child th[colspan]{text-align:center}
+.revenue-cutoffs .overview tbody tr:last-child{font-weight:700}
+@media(max-width:600px){.cutoff-band{grid-template-columns:1fr;gap:5px}}
 </style>
 </head>
 <body>
@@ -773,7 +781,7 @@ main[hidden] { display:none }
 </tbody></table></div>
 </section>
 </main>
-<main id="recommendationView" hidden><section class="rr-nav" aria-label="Coverage recommendation views"><button type="button" data-recommendation-panel="recOriginal" aria-pressed="true">Recommendation</button><button type="button" data-recommendation-panel="recSplit100" aria-pressed="false">$100K Split</button></section>
+<main id="recommendationView" hidden><section class="rr-nav" aria-label="Coverage recommendation views"><button type="button" data-recommendation-panel="recOriginal" aria-pressed="true">Recommendation</button><button type="button" data-recommendation-panel="recSplit100" aria-pressed="false">$100K Split</button><button type="button" data-recommendation-panel="recRevenueCutoffs" aria-pressed="false">Revenue Cutoffs</button></section>
 <div id="recOriginal">
 
 <section>
@@ -836,6 +844,35 @@ main[hidden] { display:none }
 <div class="scroll"><table class="overview" aria-label="Proposed $100K split by reporting group"><thead><tr><th scope="col">Reporting group</th><th scope="col">Inside Sales assignments</th><th scope="col">Inside Sales revenue</th><th scope="col">Field assignments</th><th scope="col">Field revenue</th></tr></thead><tbody><tr><th scope="row">Pacific</th><td>1,074 (88.7%)</td><td>$13.12M</td><td>137 (11.3%)</td><td>$60.69M</td></tr><tr><th scope="row">Atlantic</th><td>1,161 (86.8%)</td><td>$12.43M</td><td>176 (13.2%)</td><td>$81.46M</td></tr><tr><th scope="row">Biopharma</th><td>389 (82.9%)</td><td>$8.35M</td><td>80 (17.1%)</td><td>$45.08M</td></tr><tr><th scope="row">Inside Sales</th><td>2,150 (99.2%)</td><td>$9.92M</td><td>17 (0.8%)</td><td>$4.17M</td></tr><tr><th scope="row">Total</th><td>4,774 (92.1%)</td><td>$43.81M</td><td>410 (7.9%)</td><td>$191.40M</td></tr></tbody></table></div>
 <p><strong>Potential handoffs.</strong> 414 Field Only assignments move toward an Inside Sales lead. 44 assignments with Inside Sales involvement move toward a Field lead.</p>
 <p class="decision-note">Same 5,184 active assignments and revenue basis as the recommendation. Reporting groups stay fixed. This scenario uses the $100K cutoff for every active assignment.</p>
+</section>
+</div>
+<div id="recRevenueCutoffs" hidden>
+<section class="revenue-cutoffs">
+<h2>1. Where to draw the coverage lines</h2>
+<div class="coverage-roles-grid">
+<article class="coverage-role inside-role"><h3>Inside Only · Under $10K</h3><p>51% are Inside Only today. Review the 1,587 Transitional assignments in this band before moving Field work.</p></article>
+<article class="coverage-role transitional-role"><h3>Transitional · $10K–&lt;$100K</h3><p>60% are Transitional today. A $10K cutoff keeps 708 more assignments eligible for Transitional coverage than a $40K cutoff.</p></article>
+<article class="coverage-role field-role"><h3>Field Only · $100K and above</h3><p>89% are Field Only today, compared with 51% in the $80K–&lt;$100K band. This group represents 81% of active revenue.</p></article>
+</div>
+<h3>Current coverage within each revenue band</h3>
+<div class="cutoff-band"><div><strong>Under $10K</strong><small>3,728 assignments</small></div><div><div class="recommendation-bar" role="img" aria-label="Inside Only 51.2%, Transitional 42.6%, Field Only 6.2%"><span style="flex:1910 1 0;background:#00767b"></span><span style="flex:1587 1 0;background:#67538e"></span><span style="flex:231 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>51.2%</strong></span><span style="border-color:#67538e">Transitional <strong>42.6%</strong></span><span style="border-color:#155589">Field Only <strong>6.2%</strong></span></div></div></div><div class="cutoff-band"><div><strong>$10K–<$100K</strong><small>1,046 assignments</small></div><div><div class="recommendation-bar" role="img" aria-label="Inside Only 22.9%, Transitional 59.6%, Field Only 17.5%"><span style="flex:240 1 0;background:#00767b"></span><span style="flex:623 1 0;background:#67538e"></span><span style="flex:183 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>22.9%</strong></span><span style="border-color:#67538e">Transitional <strong>59.6%</strong></span><span style="border-color:#155589">Field Only <strong>17.5%</strong></span></div></div></div><div class="cutoff-band"><div><strong>$100K and above</strong><small>410 assignments</small></div><div><div class="recommendation-bar" role="img" aria-label="Inside Only 4.1%, Transitional 6.6%, Field Only 89.3%"><span style="flex:17 1 0;background:#00767b"></span><span style="flex:27 1 0;background:#67538e"></span><span style="flex:366 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>4.1%</strong></span><span style="border-color:#67538e">Transitional <strong>6.6%</strong></span><span style="border-color:#155589">Field Only <strong>89.3%</strong></span></div></div></div>
+</section>
+<section class="revenue-cutoffs">
+<h2>2. Current vs. proposed coverage</h2>
+<h3>Active accounts</h3>
+<div class="scroll"><table class="overview" aria-label="Active coverage before and under the revenue cutoff proposal">
+<thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Current</th><th scope="colgroup" colspan="2">Proposed</th></tr>
+<tr><th scope="col">Count</th><th scope="col">Annual revenue</th><th scope="col">Count</th><th scope="col">Annual revenue</th></tr></thead>
+<tbody><tr><th scope="row">Inside Only</th><td>2,167</td><td>$14.08M</td><td>3,728</td><td>$7.90M</td></tr><tr><th scope="row">Transitional</th><td>2,237</td><td>$28.90M</td><td>1,046</td><td>$35.91M</td></tr><tr><th scope="row">Field Only</th><td>780</td><td>$192.23M</td><td>410</td><td>$191.40M</td></tr><tr><th scope="row">Total</th><td>5,184</td><td>$235.22M</td><td>5,184</td><td>$235.22M</td></tr></tbody></table></div>
+<p class="decision-note">Applying the cutoffs to all active assignments would change 2,285 of 5,184 (44%). Use the bands to select a pilot and confirm capacity before transferring work.</p>
+<h3>Lapsed accounts</h3>
+<div class="scroll"><table class="overview" aria-label="Lapsed coverage at last purchase and proposed outreach coverage">
+<thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Current</th><th scope="colgroup" colspan="2">Proposed</th></tr>
+<tr><th scope="col">Count</th><th scope="col">Pre-lapse revenue</th><th scope="col">Count</th><th scope="col">Pre-lapse revenue</th></tr></thead>
+<tbody><tr><th scope="row">Inside Only</th><td>2,785</td><td>$12.54M</td><td>4,215</td><td>$7.62M</td></tr><tr><th scope="row">Transitional</th><td>1,621</td><td>$9.88M</td><td>415</td><td>$11.20M</td></tr><tr><th scope="row">Field Only</th><td>254</td><td>$3.02M</td><td>30</td><td>$6.62M</td></tr><tr><th scope="row">Total</th><td>4,660</td><td>$25.44M</td><td>4,660</td><td>$25.44M</td></tr></tbody></table></div>
+<p class="decision-note">Current is coverage at last purchase. Proposed shows how to route outreach using revenue in the 12 months before the last purchase. The 30 accounts at $100K or more represent $6.62M, or 26% of pre-lapse revenue.</p>
+<p>Start the win-back review with the 632 accounts inactive for 12–18 months, including 4 in the $100K or more group.</p>
+<p class="decision-note">Active figures use the same 5,184 assignments and revenue windows as Coverage Recommendation. The lapsed view uses the 4,660 US accounts in scope.</p>
 </section>
 </div>
 </main>
