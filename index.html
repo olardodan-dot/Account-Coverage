@@ -372,6 +372,18 @@ main[hidden] { display:none }
 .field-choice .recommendation-bar span{padding:0;height:10px;min-width:0}
 .field-choice-label{display:flex;justify-content:space-between;gap:8px;margin:3px 0;font-size:12px}
 @media(max-width:760px){.field-cutoff-grid{grid-template-columns:1fr}}
+
+.decision-movement+.decision-movement{margin-top:14px}
+.decision-movement>strong{display:block;margin-bottom:4px}
+.decision-movement .recommendation-bar span{padding:0;height:11px;min-width:0}
+.coverage-decision-notes{margin-top:12px;padding:4px 12px;background:#eef5fa;border-radius:8px}
+.coverage-decision-notes p{margin:8px 0}
+
+.breadth-grid{display:grid;grid-template-columns:minmax(98px,1.25fr) repeat(3,minmax(43px,1fr));gap:8px;align-items:center;margin:7px 0;font-size:12px}
+.breadth-head{color:#39546e;border-bottom:1px solid #d6e3ef;padding-bottom:5px}
+.breadth-cell{font-variant-numeric:tabular-nums}
+.breadth-cell .field-step-track{height:6px;margin-top:2px}
+@media(max-width:400px){.breadth-grid{gap:4px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -863,6 +875,28 @@ main[hidden] { display:none }
 </section>
 </div>
 <div id="recRevenueCutoffs" hidden>
+<section class="revenue-cutoffs coverage-decision-story">
+<h2>1. What does the customer need?</h2>
+<div class="coverage-roles-grid">
+<article class="coverage-role inside-role"><h3>Inside Only</h3><p>Inside Sales leads routine outreach, quotes, and follow-up when the customer can be served remotely.</p></article>
+<article class="coverage-role transitional-role"><h3>Transitional</h3><p>Agree on one lead. Inside Sales handles routine work, with Field covering specific on-site or relationship needs.</p></article>
+<article class="coverage-role field-role"><h3>Field Only</h3><p>Field leads when the customer needs ongoing on-site engagement, complex opportunity support, or coordination across stakeholders.</p></article>
+</div>
+<h2>2. Where does the buying pattern change?</h2>
+<div class="field-cutoff-grid">
+<figure><figcaption>Share buying across 2+, 3+, and 4+ eligible budget lines</figcaption><div class="breadth-grid breadth-head"><span>Annual revenue</span><strong>2+ lines</strong><strong>3+ lines</strong><strong>4+ lines</strong></div><div class="breadth-grid"><strong>Under $10K</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 726 of 3,728, 19.5%"><strong>19.5%</strong><div class="field-step-track" aria-hidden="true"><div style="width:19.4742%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 154 of 3,728, 4.1%"><strong>4.1%</strong><div class="field-step-track" aria-hidden="true"><div style="width:4.1309%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 18 of 3,728, 0.5%"><strong>0.5%</strong><div class="field-step-track" aria-hidden="true"><div style="width:0.4828%;background:#155589"></div></div></div></div><div class="cutoff-marker">$10K proposed cutoff</div><div class="breadth-grid"><strong>$10K–&lt;$20K</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 249 of 398, 62.6%"><strong>62.6%</strong><div class="field-step-track" aria-hidden="true"><div style="width:62.5628%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 110 of 398, 27.6%"><strong>27.6%</strong><div class="field-step-track" aria-hidden="true"><div style="width:27.6382%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 25 of 398, 6.3%"><strong>6.3%</strong><div class="field-step-track" aria-hidden="true"><div style="width:6.2814%;background:#155589"></div></div></div></div><div class="breadth-grid"><strong>$20K–&lt;$40K</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 250 of 310, 80.6%"><strong>80.6%</strong><div class="field-step-track" aria-hidden="true"><div style="width:80.6452%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 151 of 310, 48.7%"><strong>48.7%</strong><div class="field-step-track" aria-hidden="true"><div style="width:48.7097%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 75 of 310, 24.2%"><strong>24.2%</strong><div class="field-step-track" aria-hidden="true"><div style="width:24.1935%;background:#155589"></div></div></div></div><div class="breadth-grid"><strong>$40K–&lt;$80K</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 242 of 260, 93.1%"><strong>93.1%</strong><div class="field-step-track" aria-hidden="true"><div style="width:93.0769%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 188 of 260, 72.3%"><strong>72.3%</strong><div class="field-step-track" aria-hidden="true"><div style="width:72.3077%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 129 of 260, 49.6%"><strong>49.6%</strong><div class="field-step-track" aria-hidden="true"><div style="width:49.6154%;background:#155589"></div></div></div></div><div class="breadth-grid"><strong>$80K–&lt;$100K</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 74 of 78, 94.9%"><strong>94.9%</strong><div class="field-step-track" aria-hidden="true"><div style="width:94.8718%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 66 of 78, 84.6%"><strong>84.6%</strong><div class="field-step-track" aria-hidden="true"><div style="width:84.6154%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 50 of 78, 64.1%"><strong>64.1%</strong><div class="field-step-track" aria-hidden="true"><div style="width:64.1026%;background:#155589"></div></div></div></div><div class="cutoff-marker">$100K proposed cutoff</div><div class="breadth-grid"><strong>$100K–&lt;$125K</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 51 of 53, 96.2%"><strong>96.2%</strong><div class="field-step-track" aria-hidden="true"><div style="width:96.2264%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 46 of 53, 86.8%"><strong>86.8%</strong><div class="field-step-track" aria-hidden="true"><div style="width:86.7925%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 37 of 53, 69.8%"><strong>69.8%</strong><div class="field-step-track" aria-hidden="true"><div style="width:69.8113%;background:#155589"></div></div></div></div><div class="breadth-grid"><strong>$125K+</strong><div class="breadth-cell" aria-label="2 or more eligible budget lines: 353 of 357, 98.9%"><strong>98.9%</strong><div class="field-step-track" aria-hidden="true"><div style="width:98.8796%;background:#00767b"></div></div></div><div class="breadth-cell" aria-label="3 or more eligible budget lines: 339 of 357, 95.0%"><strong>95.0%</strong><div class="field-step-track" aria-hidden="true"><div style="width:94.9580%;background:#67538e"></div></div></div><div class="breadth-cell" aria-label="4 or more eligible budget lines: 318 of 357, 89.1%"><strong>89.1%</strong><div class="field-step-track" aria-hidden="true"><div style="width:89.0756%;background:#155589"></div></div></div></div><p class="decision-note">Budget-line breadth rises with revenue at each threshold.</p></figure>
+<figure><figcaption>Where the proposed assignments come from</figcaption>
+<div class="decision-movement"><strong>Proposed Inside Only · 3,728</strong><div class="recommendation-bar" role="img" aria-label="Current coverage: Inside Only 1,910, Transitional 1,587, Field Only 231"><span style="flex:1910 1 0;background:#00767b"></span><span style="flex:1587 1 0;background:#67538e"></span><span style="flex:231 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>1,910</strong></span><span style="border-color:#67538e">Transitional <strong>1,587</strong></span><span style="border-color:#155589">Field Only <strong>231</strong></span></div></div><div class="decision-movement"><strong>Proposed Transitional · 1,046</strong><div class="recommendation-bar" role="img" aria-label="Current coverage: Inside Only 240, Transitional 623, Field Only 183"><span style="flex:240 1 0;background:#00767b"></span><span style="flex:623 1 0;background:#67538e"></span><span style="flex:183 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>240</strong></span><span style="border-color:#67538e">Transitional <strong>623</strong></span><span style="border-color:#155589">Field Only <strong>183</strong></span></div></div><div class="decision-movement"><strong>Proposed Field Only · 410</strong><div class="recommendation-bar" role="img" aria-label="Current coverage: Inside Only 17, Transitional 27, Field Only 366"><span style="flex:17 1 0;background:#00767b"></span><span style="flex:27 1 0;background:#67538e"></span><span style="flex:366 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>17</strong></span><span style="border-color:#67538e">Transitional <strong>27</strong></span><span style="border-color:#155589">Field Only <strong>366</strong></span></div></div>
+<p class="decision-note">Bars show the current coverage mix within each proposed group.</p>
+</figure>
+</div>
+<div class="coverage-decision-notes">
+<p><strong>Under $10K.</strong> Only 4% buy across 3+ lines. Review the 1,587 Transitional assignments before shifting Field work. Separately, 198 assignments link to CPCs that spent $100K+ last year.</p>
+<p><strong>$10K–&lt;$100K.</strong> Buying breadth rises across this range. At $80K–&lt;$100K, 85% buy across 3+ lines. Confirm Field support needs case by case.</p>
+<p><strong>$100K and above.</strong> Field is the proposed default. Buying breadth is already similar just below the cutoff, so use $100K to flag accounts for review and confirm customer needs with the rep.</p>
+</div>
+</section>
+<section><details class="regional-comparison"><summary>Supporting coverage charts and cutoff comparisons</summary>
 <section class="revenue-cutoffs field-cutoff-visuals">
 <h2>Why use $100K for Field coverage?</h2>
 <p class="field-cutoff-lead"><strong>89% of accounts at $100K+ are already Field Only</strong>, compared with <strong>51% just below $100K</strong>.</p>
@@ -942,8 +976,10 @@ main[hidden] { display:none }
 <p class="decision-note">Prior-year sales cover Dec 2024–Nov 2025 and are summed by CPC across reporting groups in the export. The scenario counts show the cutoff-only rule before account-level review.</p>
 </details>
 </section>
+</details></section>
 <section class="revenue-cutoffs">
-<h2>2. Current vs. proposed coverage</h2>
+<h2>3. Current vs. proposed coverage</h2>
+<p>Agree on the coverage criteria, then confirm a pilot list with Lisa and the region heads.</p>
 <h3>Active accounts</h3>
 <div class="scroll"><table class="overview" aria-label="Active coverage before and under the revenue cutoff proposal">
 <thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Current</th><th scope="colgroup" colspan="2">Proposed</th></tr>
