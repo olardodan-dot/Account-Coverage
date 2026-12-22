@@ -449,6 +449,26 @@ main[hidden] { display:none }
   display:grid; grid-template-columns:minmax(105px,1.3fr) minmax(45px,1fr) auto;
   align-items:center; gap:8px; margin:7px 0; font-size:13px;
 }
+
+nav.views {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,205.6px));
+  gap:8px;
+}
+nav.views > button {
+  min-width:0;
+  padding:7px 8px;
+  font-size:14px;
+  white-space:normal;
+  overflow-wrap:break-word;
+}
+@media(max-width:760px) {
+  nav.views {grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav.views > button:last-child {grid-column:1 / -1}
+}
+@media(max-width:600px) {
+  nav.views {padding-inline:14px}
+}
 </style>
 </head>
 <body>
