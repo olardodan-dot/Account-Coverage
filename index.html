@@ -384,6 +384,7 @@ main[hidden] { display:none }
 .breadth-cell{font-variant-numeric:tabular-nums}
 .breadth-cell .field-step-track{height:6px;margin-top:2px}
 @media(max-width:400px){.breadth-grid{gap:4px;font-size:11px}}
+[data-field-cutoff][hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -885,8 +886,8 @@ main[hidden] { display:none }
 <h2>2. Where does the buying pattern change?</h2>
 <div class="field-cutoff-grid">
 <figure><figcaption>Share buying across 2+, 3+, and 4+ eligible budget lines</figcaption><div class="decision-note">
-<label for="field-cutoff-scenario"><strong>Try a Field cutoff</strong></label>
-<select id="field-cutoff-scenario" aria-controls="field-cutoff-impact">
+<label for="field-cutoff-scenario"><strong>Try a Field cutoff for active accounts</strong></label>
+<select id="field-cutoff-scenario" aria-controls="field-cutoff-impact field-cutoff-movement field-cutoff-active">
 <option value="80">$80K</option>
 <option value="100" selected>$100K</option>
 <option value="125">$125K</option>
@@ -895,27 +896,64 @@ main[hidden] { display:none }
 <p class="decision-note" id="field-cutoff-impact" role="status"><strong>Active coverage at $100K</strong><br>3,728 Inside Only · 1,046 Transitional · 410 Field Only<br>2,285 assignments change from current coverage.</p>
 <script>
 (() => {
+  const scenarios = {"80": {"groups": [[1910, 1587, 231], [234, 591, 143], [23, 59, 406]], "revenue": ["$7.90M", "$28.84M", "$198.48M"], "changes": 2277}, "100": {"groups": [[1910, 1587, 231], [240, 623, 183], [17, 27, 366]], "revenue": ["$7.90M", "$35.91M", "$191.40M"], "changes": 2285}, "125": {"groups": [[1910, 1587, 231], [247, 635, 217], [10, 15, 332]], "revenue": ["$7.90M", "$41.81M", "$185.51M"], "changes": 2307}};
   const select = document.getElementById('field-cutoff-scenario');
   const impact = document.getElementById('field-cutoff-impact');
   const markers = select.closest('figure').querySelectorAll('[data-field-cutoff]');
-  const sensitivity = document.querySelector('table[aria-label="Coverage cutoff sensitivity"]');
-  select.addEventListener('change', () => {
+  const labels = ['Inside Only', 'Transitional', 'Field Only'];
+  const formatCount = new Intl.NumberFormat('en-US');
+  const formatPercent = new Intl.NumberFormat('en-US', {style:'percent'});
+  const total = 5184;
+
+  function render() {
     const cutoff = select.value;
-    const row = Array.from(sensitivity.tBodies[0].rows).find(row =>
-      row.cells[0].textContent.startsWith('$10K / $' + cutoff + 'K')
-    );
-    if (!row) return;
+    const {groups, revenue, changes} = scenarios[cutoff];
+    const counts = groups.map(group => formatCount.format(group.reduce((sum, count) => sum + count, 0)));
     for (const marker of markers) marker.hidden = marker.dataset.fieldCutoff !== cutoff;
-    const [, inside, transitional, field, changes] = Array.from(row.cells, cell => cell.textContent);
+
+    const line = document.getElementById('field-cutoff-line');
+    const bands = document.querySelectorAll('[data-field-band]');
+    for (const band of bands) {
+      band.classList.toggle('at-or-above', Number(band.dataset.fieldBand) >= Number(cutoff));
+      if (band.dataset.fieldBand === cutoff) band.before(line);
+    }
+    line.textContent = '$' + cutoff + 'K Field cutoff';
+
     const heading = document.createElement('strong');
     heading.textContent = 'Active coverage at $' + cutoff + 'K';
+    const changeCount = formatCount.format(changes);
     impact.replaceChildren(heading, document.createElement('br'),
-      inside + ' Inside Only · ' + transitional + ' Transitional · ' + field + ' Field Only',
-      document.createElement('br'), changes + ' assignments change from current coverage.');
-  });
+      labels.map((label, index) => counts[index] + ' ' + label).join(' · '),
+      document.createElement('br'), changeCount + ' assignments change from current coverage.');
+
+    const table = document.getElementById('field-cutoff-active');
+    table.tHead.rows[0].cells[2].textContent = 'Proposed · $' + cutoff + 'K Field cutoff';
+    document.getElementById('field-cutoff-changes').textContent = changeCount + ' of ' +
+      formatCount.format(total) + ' (' + formatPercent.format(changes / total) + ')';
+    const movement = document.getElementById('field-cutoff-movement').querySelectorAll('.decision-movement');
+    groups.forEach((group, index) => {
+      const row = table.tBodies[0].rows[index];
+      row.cells[3].textContent = counts[index];
+      row.cells[4].textContent = revenue[index];
+
+      const chart = movement[index];
+      chart.firstElementChild.textContent = 'Proposed ' + labels[index] + ' · ' + counts[index];
+      const bar = chart.querySelector('.recommendation-bar');
+      bar.setAttribute('aria-label', 'Current coverage: ' + group.map((count, i) =>
+        labels[i] + ' ' + formatCount.format(count)).join(', '));
+      const values = chart.querySelectorAll('.cutoff-values strong');
+      group.forEach((count, i) => {
+        bar.children[i].style.flexGrow = count;
+        values[i].textContent = formatCount.format(count);
+      });
+    });
+  }
+
+  select.addEventListener('change', render);
+  document.addEventListener('DOMContentLoaded', render);
 })();
 </script></figure>
-<figure><figcaption>Where the $100K proposal assignments come from</figcaption>
+<figure id="field-cutoff-movement"><figcaption>Where the proposed assignments come from</figcaption>
 <div class="decision-movement"><strong>Proposed Inside Only · 3,728</strong><div class="recommendation-bar" role="img" aria-label="Current coverage: Inside Only 1,910, Transitional 1,587, Field Only 231"><span style="flex:1910 1 0;background:#00767b"></span><span style="flex:1587 1 0;background:#67538e"></span><span style="flex:231 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>1,910</strong></span><span style="border-color:#67538e">Transitional <strong>1,587</strong></span><span style="border-color:#155589">Field Only <strong>231</strong></span></div></div><div class="decision-movement"><strong>Proposed Transitional · 1,046</strong><div class="recommendation-bar" role="img" aria-label="Current coverage: Inside Only 240, Transitional 623, Field Only 183"><span style="flex:240 1 0;background:#00767b"></span><span style="flex:623 1 0;background:#67538e"></span><span style="flex:183 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>240</strong></span><span style="border-color:#67538e">Transitional <strong>623</strong></span><span style="border-color:#155589">Field Only <strong>183</strong></span></div></div><div class="decision-movement"><strong>Proposed Field Only · 410</strong><div class="recommendation-bar" role="img" aria-label="Current coverage: Inside Only 17, Transitional 27, Field Only 366"><span style="flex:17 1 0;background:#00767b"></span><span style="flex:27 1 0;background:#67538e"></span><span style="flex:366 1 0;background:#155589"></span></div><div class="cutoff-values"><span style="border-color:#00767b">Inside Only <strong>17</strong></span><span style="border-color:#67538e">Transitional <strong>27</strong></span><span style="border-color:#155589">Field Only <strong>366</strong></span></div></div>
 <p class="decision-note">Bars show the current coverage mix within each proposed group.</p>
 </figure>
@@ -934,11 +972,11 @@ main[hidden] { display:none }
 <span>$10K–<$40K</span><div class="field-step-track" aria-hidden="true"><div style="width:11.8644%"></div></div>
 <span class="field-step-value"><strong>12%</strong> <small>84/708</small></span></div><div class="field-step">
 <span>$40K–<$80K</span><div class="field-step-track" aria-hidden="true"><div style="width:22.6923%"></div></div>
-<span class="field-step-value"><strong>23%</strong> <small>59/260</small></span></div><div class="field-step">
+<span class="field-step-value"><strong>23%</strong> <small>59/260</small></span></div><div class="field-step" data-field-band="80">
 <span>$80K–<$100K</span><div class="field-step-track" aria-hidden="true"><div style="width:51.2821%"></div></div>
-<span class="field-step-value"><strong>51%</strong> <small>40/78</small></span></div><div class="cutoff-marker">$100K proposed Field cutoff</div><div class="field-step at-or-above">
+<span class="field-step-value"><strong>51%</strong> <small>40/78</small></span></div><div class="cutoff-marker" id="field-cutoff-line">$100K Field cutoff</div><div class="field-step at-or-above" data-field-band="100">
 <span>$100K–<$125K</span><div class="field-step-track" aria-hidden="true"><div style="width:64.1509%"></div></div>
-<span class="field-step-value"><strong>64%</strong> <small>34/53</small></span></div><div class="field-step at-or-above">
+<span class="field-step-value"><strong>64%</strong> <small>34/53</small></span></div><div class="field-step at-or-above" data-field-band="125">
 <span>$125K+</span><div class="field-step-track" aria-hidden="true"><div style="width:92.9972%"></div></div>
 <span class="field-step-value"><strong>93%</strong> <small>332/357</small></span></div>
 </figure>
@@ -1006,11 +1044,11 @@ main[hidden] { display:none }
 <h2>3. Current vs. proposed coverage</h2>
 <p>Agree on the coverage criteria, then confirm a pilot list with Lisa and the region heads.</p>
 <h3>Active accounts</h3>
-<div class="scroll"><table class="overview" aria-label="Active coverage before and under the revenue cutoff proposal">
+<div class="scroll"><table id="field-cutoff-active" class="overview" aria-label="Active coverage before and under the revenue cutoff proposal">
 <thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Current</th><th scope="colgroup" colspan="2">Proposed</th></tr>
 <tr><th scope="col">Count</th><th scope="col">Annual revenue</th><th scope="col">Count</th><th scope="col">Annual revenue</th></tr></thead>
 <tbody><tr><th scope="row">Inside Only</th><td>2,167</td><td>$14.08M</td><td>3,728</td><td>$7.90M</td></tr><tr><th scope="row">Transitional</th><td>2,237</td><td>$28.90M</td><td>1,046</td><td>$35.91M</td></tr><tr><th scope="row">Field Only</th><td>780</td><td>$192.23M</td><td>410</td><td>$191.40M</td></tr><tr><th scope="row">Total</th><td>5,184</td><td>$235.22M</td><td>5,184</td><td>$235.22M</td></tr></tbody></table></div>
-<p class="decision-note">Applying the cutoffs to all active assignments would change 2,285 of 5,184 (44%). Use the bands to select a pilot and confirm capacity before transferring work.</p>
+<p class="decision-note">Applying the cutoffs to all active assignments would change <span id="field-cutoff-changes">2,285 of 5,184 (44%)</span>. Use the bands to select a pilot and confirm capacity before transferring work.</p>
 <h3>Lapsed accounts</h3>
 <div class="scroll"><table class="overview" aria-label="Lapsed coverage at last purchase and proposed outreach coverage">
 <thead><tr><th scope="col" rowspan="2">Coverage</th><th scope="colgroup" colspan="2">Current</th><th scope="colgroup" colspan="2">Proposed</th></tr>
