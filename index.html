@@ -333,6 +333,21 @@ main[hidden] { display:none }
 #coverageRolesView .overview{min-width:340px}
 @media(max-width:850px){.coverage-roles-grid{grid-template-columns:1fr}}
 @media(max-width:640px){nav.views>button:last-child{grid-column:1/-1}}
+
+.coverage-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.coverage-evidence-chart{margin:0;padding:14px;border:1px solid #d8e5f1;border-radius:8px;background:#f5f8fc}
+.coverage-evidence-chart figcaption{font-weight:700;margin-bottom:10px}
+.coverage-evidence-row+.coverage-evidence-row{margin-top:10px}
+.coverage-evidence-row>div:first-child{display:flex;justify-content:space-between;gap:6px;font-variant-numeric:tabular-nums}
+.coverage-evidence-row small{color:#39546e}
+.coverage-evidence-track{margin-top:4px;height:9px;background:#e1ebf4;border-radius:5px;overflow:hidden}
+.coverage-evidence-track span{display:block;height:100%}
+.coverage-pilot-mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.coverage-pilot-mix>div{background:#eef4fa;border-radius:7px;padding:12px}
+.coverage-pilot-mix strong{display:block;font-size:22px;color:#084b80}
+.coverage-pilot-mix span{font-weight:650}
+.coverage-pilot-mix p{margin:5px 0 0}
+@media(max-width:700px){.coverage-evidence-grid,.coverage-pilot-mix{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -681,6 +696,41 @@ main[hidden] { display:none }
 </div>
 </main>
 <main id="coverageRolesView" hidden>
+<section>
+<h2>What accounts in each coverage type have in common</h2>
+<p>Share of Dec 2025–Nov 2026 active account assignments buying across <strong>3 or more eligible budget lines</strong>.</p>
+<div class="coverage-evidence-grid"><figure class="coverage-evidence-chart"><figcaption>All active accounts</figcaption><div class="coverage-evidence-row">
+<div><strong>Field Only</strong><span>61.0% <small>(472 of 774)</small></span></div>
+<div class="coverage-evidence-track" aria-hidden="true"><span style="width:60.9819%;background:#155589"></span></div>
+</div><div class="coverage-evidence-row">
+<div><strong>Transitional</strong><span>15.5% <small>(348 of 2,238)</small></span></div>
+<div class="coverage-evidence-track" aria-hidden="true"><span style="width:15.5496%;background:#67538e"></span></div>
+</div><div class="coverage-evidence-row">
+<div><strong>Inside Only</strong><span>8.9% <small>(192 of 2,165)</small></span></div>
+<div class="coverage-evidence-track" aria-hidden="true"><span style="width:8.8684%;background:#00767b"></span></div>
+</div></figure><figure class="coverage-evidence-chart"><figcaption>Accounts under $40K</figcaption><div class="coverage-evidence-row">
+<div><strong>Field Only</strong><span>18.7% <small>(59 of 315)</small></span></div>
+<div class="coverage-evidence-track" aria-hidden="true"><span style="width:18.7302%;background:#155589"></span></div>
+</div><div class="coverage-evidence-row">
+<div><strong>Transitional</strong><span>10.8% <small>(219 of 2,024)</small></span></div>
+<div class="coverage-evidence-track" aria-hidden="true"><span style="width:10.8202%;background:#67538e"></span></div>
+</div><div class="coverage-evidence-row">
+<div><strong>Inside Only</strong><span>6.5% <small>(137 of 2,097)</small></span></div>
+<div class="coverage-evidence-track" aria-hidden="true"><span style="width:6.5331%;background:#00767b"></span></div>
+</div></figure></div>
+<p><strong>Field Only accounts buy across more lines.</strong> The gap narrows among accounts under $40K. Inside Only and Transitional accounts have more similar buying patterns, so review what Field actually handles before changing Transitional coverage.</p>
+<p class="decision-note">Budget-line breadth measures purchasing mix. Confirm site visits, relationship needs, and account complexity with the reps.</p>
+</section>
+<section>
+<h2>Where to start the handoff review</h2>
+<p>Among the <strong>315 Field Only assignments under $40K</strong>, use the buying pattern to decide what to check first.</p>
+<div class="coverage-pilot-mix" aria-label="Buying patterns among 315 Field Only assignments under $40K">
+<div><strong>170</strong><span>1–2 budget lines</span><p>Start here. Check prior-year spend and confirm the account can be served remotely.</p></div>
+<div><strong>59</strong><span>3+ budget lines</span><p>Review product and support needs with Field before proposing a move.</p></div>
+<div><strong>86</strong><span>0 eligible budget lines</span><p>Verify what the account buys and who supports it.</p></div>
+</div>
+</section>
+
 <section>
 <h2>Who handles what?</h2>
 <p>Choose coverage based on the work the customer needs and who can do it. Give every account one named lead who owns the next step.</p>
