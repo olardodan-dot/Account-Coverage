@@ -271,7 +271,7 @@ main[hidden] { display:none }
 .ownership-mix table{width:100%;font-size:12px;border-collapse:collapse;margin-top:8px}
 .ownership-mix :is(th,td){padding:3px 2px;border-bottom:1px solid #dce7ef;text-align:right}
 .ownership-mix th:first-child{text-align:left}
-.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}.regional-comparison>summary{font-size:1.15rem;font-weight:700;color:var(--navy);cursor:pointer}.regional-comparison>summary:focus-visible{outline:2px solid #00767b;outline-offset:4px}nav.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav.views>button{width:100%;min-width:0;white-space:normal}@media(max-width:640px){nav.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ownership-mix table{min-width:330px}.ownership-mix thead tr:first-child th{background:#dfebf7;color:#112e49;font-weight:700}.ownership-mix thead tr:first-child th[colspan]:last-child{background:#07548e;color:#fff}.ownership-mix thead th[colspan]{text-align:center}.ownership-mix tbody tr:last-child{font-weight:700}.regional-comparison>summary{font-size:1.15rem;font-weight:700;color:var(--navy);cursor:pointer}.regional-comparison>summary:focus-visible{outline:2px solid #00767b;outline-offset:4px}nav.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav.views>button{width:100%;min-width:0;white-space:normal}@media(max-width:640px){nav.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scenario-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .scenario-chart{padding:10px;background:#eef4fa;border-radius:7px}
 .scenario-chart h4{margin:0 0 6px}.scenario-metric{font-size:12px;margin:7px 0 3px}
@@ -321,7 +321,19 @@ main[hidden] { display:none }
 #rrLapsedPlan .lapsed-plan-pilot h3{margin:0 0 5px}
 .lapsed-plan-pilot ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 26px;margin:0;padding-left:20px;font-size:13px}
 @media(max-width:600px){.lapsed-plan-metrics,.lapsed-plan-pilot ol{grid-template-columns:1fr}#rrLapsedPlan .overview :is(th,td){padding:5px 4px;font-size:12px}}
-.split100-metric{margin-top:12px}.split100-metric>strong{display:block;margin-bottom:4px}.split100-metric .recommendation-bar span{min-width:0;white-space:nowrap}.split100-metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}</style>
+.split100-metric{margin-top:12px}.split100-metric>strong{display:block;margin-bottom:4px}.split100-metric .recommendation-bar span{min-width:0;white-space:nowrap}.split100-metrics{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.coverage-roles-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.coverage-role{background:#f5f8fc;border:1px solid #d8e5f1;border-top:4px solid var(--role-color);border-radius:8px;padding:14px}
+.field-role{--role-color:#155589}
+.transitional-role{--role-color:#67538e}
+.inside-role{--role-color:#00767b}
+.coverage-role h3,.coverage-role dl{margin:0}
+.coverage-role dt{font-weight:700;margin-top:10px}
+.coverage-role dd{margin:3px 0 0}
+#coverageRolesView .overview{min-width:340px}
+@media(max-width:850px){.coverage-roles-grid{grid-template-columns:1fr}}
+@media(max-width:640px){nav.views>button:last-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <header><div class="hero"><div><h1>MTO Account Coverage</h1><p>North America · 12 months through November 2026</p></div></div></header>
@@ -329,6 +341,7 @@ main[hidden] { display:none }
 <button type="button" aria-pressed="true" aria-controls="coverageView">Coverage overview</button>
 <button type="button" aria-pressed="false" aria-controls="cpcView">Active Accounts</button>
 <button type="button" aria-pressed="false" aria-controls="lapsedView">Win-back &amp; First Orders</button>
+<button type="button" aria-pressed="false" aria-controls="coverageRolesView">Coverage Roles</button>
 <button type="button" aria-pressed="false" aria-controls="recommendationView">Coverage Recommendation</button>
 </nav>
 <main id="coverageView">
@@ -666,6 +679,49 @@ main[hidden] { display:none }
 <tbody><tr><th scope="row">Atlantic</th><td>0</td><td>744</td><td>117</td><td>861</td><td>167</td></tr><tr><th scope="row">Pacific</th><td>0</td><td>793</td><td>128</td><td>921</td><td>180</td></tr><tr><th scope="row">Biopharma</th><td>0</td><td>84</td><td>9</td><td>93</td><td>55</td></tr><tr><th scope="row">INSS</th><td>2,785</td><td>0</td><td>0</td><td>2,785</td><td>230</td></tr></tbody></table></div>
 </details></section>
 </div>
+</main>
+<main id="coverageRolesView" hidden>
+<section>
+<h2>Who handles what?</h2>
+<p>Choose coverage based on the work the customer needs and who can do it. Give every account one named lead who owns the next step.</p>
+<div class="coverage-roles-grid">
+<article class="coverage-role field-role">
+<h3>Field Only</h3>
+<dl>
+<dt>Lead</dt><dd>Field Sales</dd>
+<dt>What Field handles</dt><dd>Account planning, stakeholder relationships, complex opportunities, and on-site engagement.</dd>
+<dt>Why use it</dt><dd>The account needs frequent field engagement or coordination across multiple stakeholders or sites.</dd>
+</dl>
+</article>
+<article class="coverage-role transitional-role">
+<h3>Transitional</h3>
+<dl>
+<dt>Lead</dt><dd>Inside Sales and Field agree on one account lead based on the work and the customer relationship.</dd>
+<dt>What each team handles</dt><dd>Inside Sales handles agreed routine outreach, quotes, and follow-up. Field handles agreed on-site visits, key relationships, and complex opportunities.</dd>
+<dt>Why use it</dt><dd>Day-to-day work can be handled remotely, and specific activities still need Field involvement.</dd>
+</dl>
+</article>
+<article class="coverage-role inside-role">
+<h3>Inside Only</h3>
+<dl>
+<dt>Lead</dt><dd>Inside Sales</dd>
+<dt>What Inside Sales handles</dt><dd>Routine outreach, qualification, quoting, follow-up, and account development by phone or email. Bring in specialists when needed.</dd>
+<dt>Why use it</dt><dd>The customer can be served effectively through remote coverage.</dd>
+</dl>
+</article>
+</div>
+<p class="decision-note">These responsibilities are proposed. For Transitional accounts, confirm who leads, which activities Field keeps, and how the teams hand off next steps before changing coverage.</p>
+</section>
+<section>
+<h2>How the dashboard classifies coverage today</h2>
+<div class="scroll"><table class="overview" aria-label="Current territory rules for coverage classification">
+<thead><tr><th scope="col">Coverage</th><th scope="col">Main Territory</th><th scope="col">Reporting Territory</th></tr></thead>
+<tbody>
+<tr><th scope="row">Field Only</th><td>Field</td><td>Field</td></tr>
+<tr><th scope="row">Transitional</th><td>Inside Sales (USII)</td><td>Field</td></tr>
+<tr><th scope="row">Inside Only</th><td>Inside Sales (USII)</td><td>Inside Sales (USII)</td></tr>
+</tbody></table></div>
+</section>
 </main>
 <main id="recommendationView" hidden><section class="rr-nav" aria-label="Coverage recommendation views"><button type="button" data-recommendation-panel="recOriginal" aria-pressed="true">Recommendation</button><button type="button" data-recommendation-panel="recSplit100" aria-pressed="false">$100K Split</button></section>
 <div id="recOriginal">
