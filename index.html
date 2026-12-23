@@ -560,6 +560,24 @@ nav.views > button {
 #lapsed-account-directory th button {font:inherit;font-weight:750;color:inherit;border:0;background:none;cursor:pointer;padding:2px;text-align:inherit}
 #lapsed-account-directory td,#lapsed-account-directory th {overflow-wrap:normal}
 #lapsed-account-directory tbody th a {color:#084f96;text-underline-offset:2px}
+#customerMovementView .wf-caption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;color:#466178;font-size:13px}#customerMovementView .wf-caption strong{color:#9b4e20}#customerMovementView .wf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;min-width:540px;padding-left:42px;--plot:212px}#customerMovementView .wf-axis{position:absolute;left:42px;right:0;top:0;height:var(--plot)}#customerMovementView .wf-tick{position:absolute;left:0;right:0;border-top:1px solid #dce7f0}#customerMovementView .wf-tick span{position:absolute;right:100%;margin-right:7px;transform:translateY(-50%);font-size:11px;color:#466178}#customerMovementView .wf-step{min-width:0;text-align:center;position:relative}#customerMovementView .wf-plot{height:var(--plot);position:relative}#customerMovementView .wf-bar{position:absolute;left:18%;width:64%;border-radius:3px 3px 0 0}#customerMovementView .wf-bar.total{background:#155589}#customerMovementView .wf-bar.loss{background:#d99520}#customerMovementView .wf-bar.gain{background:#00767b}#customerMovementView .wf-value{position:absolute;left:0;right:0;padding-bottom:4px;font-size:14px}#customerMovementView .connector{position:absolute;left:82%;width:36%;border-top:1px dashed #8299af}#customerMovementView .wf-label{display:block;padding:6px 3px 0;font-size:12px;font-weight:650}#customerMovementView .loss-trend{display:block;width:100%;min-width:480px;max-width:880px;margin:auto}#customerMovementView .loss-trend text{font:13px system-ui,sans-serif;fill:#466178}#customerMovementView .loss-trend line{stroke:#dce7f0}#customerMovementView .loss-trend polyline{fill:none;stroke:#155589;stroke-width:3;stroke-linejoin:round}#customerMovementView .loss-trend circle{fill:#155589}#customerMovementView .loss-trend .trend-value{fill:#102e4a;font-weight:700}
+
+#customerMovementView .metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#customerMovementView .metrics div {background:#ecf4fb;border-radius:7px;padding:12px}
+#customerMovementView .metrics strong {display:block;font-size:25px;color:#084f96}
+#customerMovementView .metrics small {display:block;color:#466178}
+#customerMovementView .date {margin:2px 0 14px;color:#466178}
+#customerMovementView .note {margin-top:9px;font-size:13px;color:#466178}
+#customerMovementView table {min-width:480px}
+#customerMovementView table :is(th,td):first-child {text-align:left}
+nav.views {grid-template-columns:repeat(6,minmax(0,170px))}
+@media(max-width:760px) {
+ nav.views {grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav.views > button:last-child {grid-column:auto}
+}
+@media(max-width:580px) {
+ #customerMovementView .metrics {grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -568,6 +586,7 @@ nav.views > button {
 <button type="button" aria-pressed="true" aria-controls="coverageView">Coverage overview</button>
 <button type="button" aria-pressed="false" aria-controls="cpcView">Active Accounts</button>
 <button type="button" aria-pressed="false" aria-controls="lapsedView">Lapsed Accounts</button>
+<button type="button" aria-pressed="false" aria-controls="customerMovementView">Customer Base Movement</button>
 <button type="button" aria-pressed="false" aria-controls="coverageRolesView">Coverage Roles</button>
 <button type="button" aria-pressed="false" aria-controls="recommendationView">Coverage Recommendation</button>
 </nav>
@@ -925,6 +944,37 @@ nav.views > button {
 </div>
 </div>
 </main>
+<main id="customerMovementView" hidden><section>
+<h2>Active customer base shrank 3.8% year over year</h2>
+<p class="date">Pacific, Atlantic, Biopharma, and Inside Sales · Dec 21, 2026 · 24-month activity rule</p>
+<div class="metrics">
+<div>Active accounts<strong>6,305</strong><small>6,553 one year earlier</small></div>
+<div>Year-over-year change<strong>−248</strong><small>−3.8% of the prior active base</small></div>
+<div>Share of prior active accounts now lapsed<strong>15.69%</strong><small>1,028 of 6,553 previously active accounts</small></div>
+</div>
+</section>
+<section>
+<h3>Share of prior active accounts now lapsed</h3>
+<div class="scroll"><svg class="loss-trend" viewBox="0 0 780 227" role="img" aria-label="Annual lapse share for the four dashboard groups: 2022, 11.69%; 2023, 13.84%; 2024, 15.46%; 2025, 15.42%; 2026, 15.69%.">
+<g class="trend-grid"><line x1="62" x2="760" y1="190" y2="190"/><text x="54" y="194" text-anchor="end">0%</text><line x1="62" x2="760" y1="150" y2="150"/><text x="54" y="154" text-anchor="end">5%</text><line x1="62" x2="760" y1="110" y2="110"/><text x="54" y="114" text-anchor="end">10%</text><line x1="62" x2="760" y1="70" y2="70"/><text x="54" y="74" text-anchor="end">15%</text><line x1="62" x2="760" y1="30" y2="30"/><text x="54" y="34" text-anchor="end">20%</text></g><polyline points="95,96.48 252,79.28 409,66.32 566,66.64 723,64.48"/><circle cx="95" cy="96.48" r="5"/><text class="trend-value" x="95" y="84.48" text-anchor="middle">11.69%</text><text x="95" y="214" text-anchor="middle">2022</text><circle cx="252" cy="79.28" r="5"/><text class="trend-value" x="252" y="67.28" text-anchor="middle">13.84%</text><text x="252" y="214" text-anchor="middle">2023</text><circle cx="409" cy="66.32" r="5"/><text class="trend-value" x="409" y="54.31999999999999" text-anchor="middle">15.46%</text><text x="409" y="214" text-anchor="middle">2024</text><circle cx="566" cy="66.64" r="5"/><text class="trend-value" x="566" y="54.64" text-anchor="middle">15.42%</text><text x="566" y="214" text-anchor="middle">2025</text><circle cx="723" cy="64.48" r="5"/><text class="trend-value" x="723" y="52.480000000000004" text-anchor="middle">15.69%</text><text x="723" y="214" text-anchor="middle">2026</text></svg></div>
+<p class="note">The share rose from 11.69% in 2022 to 15.46% in 2024 and stayed near 15.5% through 2026.</p>
+</section>
+<section>
+<h3>How the active base changed · North America</h3>
+<p class="note">Broader North America pull · 7,162 active and 5,198 lapsed accounts as of Dec 21, 2026.</p>
+<div class="wf-caption"><span>Dec 21, 2025 to Dec 21, 2026</span><strong>−248 net customers (−3.3%)</strong></div><div class="scroll"><div class="wf" role="img" aria-label="Active customers fell from 7,410 to 7,162. 1,124 newly lapsed, 651 were new, and 225 were inferred returning customers. Net decline 248, or 3.3 percent."><div class="wf-axis" aria-hidden="true"><div class="wf-tick" style="bottom:0.0000%"><span>0</span></div><div class="wf-tick" style="bottom:23.5294%"><span>2,000</span></div><div class="wf-tick" style="bottom:47.0588%"><span>4,000</span></div><div class="wf-tick" style="bottom:70.5882%"><span>6,000</span></div><div class="wf-tick" style="bottom:94.1176%"><span>8,000</span></div></div><div class="wf-step"><div class="wf-plot"><i class="connector" style="bottom:87.1765%"></i><i class="wf-bar total" style="bottom:0.0000%;height:87.1765%"></i><strong class="wf-value" style="bottom:87.1765%">7,410</strong></div><span class="wf-label">Active one year ago</span></div><div class="wf-step"><div class="wf-plot"><i class="connector" style="bottom:73.9529%"></i><i class="wf-bar loss" style="bottom:73.9529%;height:13.2235%"></i><strong class="wf-value" style="bottom:87.1765%">−1,124</strong></div><span class="wf-label">Newly lapsed</span></div><div class="wf-step"><div class="wf-plot"><i class="connector" style="bottom:81.6118%"></i><i class="wf-bar gain" style="bottom:73.9529%;height:7.6588%"></i><strong class="wf-value" style="bottom:81.6118%">+651</strong></div><span class="wf-label">New customers</span></div><div class="wf-step"><div class="wf-plot"><i class="connector" style="bottom:84.2588%"></i><i class="wf-bar gain" style="bottom:81.6118%;height:2.6471%"></i><strong class="wf-value" style="bottom:84.2588%">+225</strong></div><span class="wf-label">Returning customers</span></div><div class="wf-step"><div class="wf-plot"><i class="wf-bar total" style="bottom:0.0000%;height:84.2588%"></i><strong class="wf-value" style="bottom:84.2588%">7,162</strong></div><span class="wf-label">Active today</span></div></div></div>
+<p class="note">Returning customers are inferred from the change in the active base. A purchase-history pull would confirm win-back counts and revenue for both periods.</p>
+</section>
+<section>
+<h3>New customers and net revenue · North America</h3>
+<div class="scroll"><table aria-label="New customer counts and revenue">
+<thead><tr><th scope="col">Period</th><th scope="col">New customers</th><th scope="col">Net revenue</th></tr></thead>
+<tbody><tr><th scope="row">Last 12 months</th><td>651</td><td>$3,207,437</td></tr><tr><th scope="row">Last 24 months</th><td>1,338</td><td>$12,854,180</td></tr></tbody>
+</table></div>
+<p class="note">The 24-month figures include the last 12 months. New means first recorded purchase in the available history. Linked CPCs need validation to confirm which customers are genuinely new.</p>
+</section>
+</main>
+
 <main id="coverageRolesView" hidden>
 <section>
 <h2>What accounts in each coverage type have in common</h2>
