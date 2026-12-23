@@ -533,6 +533,13 @@ nav.views > button {
 #rrLapsedStudy .ls-lift-scenarios tbody tr:first-child > * {background:#e7eff8}
 #rrLapsedStudy .ls-lift-scenarios tbody td:nth-child(5) {font-weight:750;color:#07556c}
 #rrLapsedStudy .ls-lift-scenarios .scroll + p {margin:10px 0 0}
+ 
+#lapsed-region-mix .ls-mix-grid {background:white}
+#lapsed-region-mix .ls-mix-row:not(.ls-mix-head) {background:white}
+#lapsed-region-mix .ls-mix-row {border-color:#e3ebf1}
+#lapsed-region-mix .ls-mix > strong {font-size:19px;font-variant-numeric:tabular-nums}
+#lapsed-region-mix .ls-mix-values strong {font-size:inherit}
+#lapsed-region-mix .ls-track {height:7px}
 </style>
 </head>
 <body>
@@ -2075,7 +2082,7 @@ for (const button of recommendationTabs) {
   const formatRevenue = new Intl.NumberFormat('en-US', {
     style: 'currency', currency: 'USD', maximumFractionDigits: 0
   });
-  filters.addEventListener('change', () => {
+  function render() {
     const selected = new Set(Array.from(filters.querySelectorAll('input:checked'), input => Number(input.value)));
     chart.hidden = !selected.size;
     if (!selected.size) {
@@ -2100,9 +2107,12 @@ for (const button of recommendationTabs) {
         const chips = row.querySelectorAll('.ls-mix-values span');
         chips.forEach((chip, i) => {
           const value = format.format(values[i]);
-          chip.textContent = value;
-          chip.title = coverages[i] + ' ' + value;
-          chip.setAttribute('aria-label', chip.title);
+          const percent = total ? Math.round(values[i] / total * 100) : 0;
+          const exact = document.createElement('strong');
+          exact.textContent = value;
+          chip.replaceChildren(exact, ' (' + percent + '% ' + coverages[i] + ')');
+          chip.removeAttribute('title');
+          chip.removeAttribute('aria-label');
           chip.hidden = values[i] === 0;
         });
         const bars = row.querySelectorAll('.ls-track i');
@@ -2111,7 +2121,9 @@ for (const button of recommendationTabs) {
         });
       });
     });
-  });
+  }
+  filters.addEventListener('change', render);
+  render();
 })();
 </script>
 </body>
